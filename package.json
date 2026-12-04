@@ -1,5 +1,5 @@
 {
-  "name": "toko-roti-rapi",
+  "name": "umkm-template",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,6 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:e2e:core": "playwright test -c playwright.core.config.ts",
+    "test:e2e:price": "playwright test -c playwright.price.config.ts",
+    "check:brand": "node scripts/check-brand-leaks.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "postinstall": "prisma generate",
@@ -19,7 +22,9 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:seed:demo": "tsx prisma/seed-demo.ts",
+    "db:studio": "prisma studio",
+    "assets:demo": "node scripts/generate-demo-assets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { DeletePackageButton } from "@/components/admin/delete-package-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { brand } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 import { formatRupiah } from "@/lib/format";
 import { getAdminPackages } from "@/lib/queries/admin-packages";
 import { cn } from "@/lib/utils";
@@ -14,17 +16,12 @@ export const metadata = { title: "Paket" };
 
 export const instant = false;
 
-const typeLabels: Record<string, string> = {
-  SNACK_BOX: "Snack Box",
-  NASI_BOX: "Nasi Box",
-  TAMPAHAN: "Tampahan",
-};
-
 export default async function AdminPackagesPage({
   searchParams,
 }: {
   searchParams: Promise<{ saved?: string }>;
 }) {
+  requireFeature("events");
   const params = await searchParams;
   const saved = typeof params.saved === "string" ? params.saved : "";
   const packages = await getAdminPackages();
@@ -38,8 +35,8 @@ export default async function AdminPackagesPage({
           </p>
           <h1 className="text-cocoa mt-2 text-3xl font-semibold">Paket</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
-            Kelola tier snack box, nasi box, dan tampahan. Harga dan aturan di
-            sini dipakai simulator paket.
+            Kelola tier paket acara. Harga dan aturan di sini dipakai simulator
+            paket.
           </p>
         </div>
         <Link href="/admin/paket/baru" className={buttonVariants()}>
@@ -93,7 +90,7 @@ export default async function AdminPackagesPage({
                       ) : null}
                     </td>
                     <td className="text-muted-foreground px-4 py-3">
-                      {typeLabels[pkg.type] ?? pkg.type}
+                      {brand.packageTypeLabels[pkg.type]}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       {formatRupiah(pkg.basePrice)}

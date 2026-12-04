@@ -12,30 +12,33 @@ import {
   Settings,
   Tags,
   Boxes,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { Badge } from "@/components/ui/badge";
+import type { AdminNavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
-const items = [
-  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { label: "Produk", href: "/admin/produk", icon: Package },
-  { label: "Paket", href: "/admin/paket", icon: Boxes },
-  { label: "Galeri", href: "/admin/galeri", icon: Image },
-  { label: "FAQ", href: "/admin/faq", icon: HelpCircle },
-  { label: "Kategori", href: "/admin/kategori", icon: Tags },
-  { label: "Inbox", href: "/admin/inbox", icon: Inbox },
-  { label: "Kalender", href: "/admin/kalender", icon: Calendar },
-  { label: "Harga", href: "/admin/harga", icon: FileText },
-  { label: "Audit", href: "/admin/audit", icon: History },
-  { label: "Pengaturan", href: "/admin/pengaturan", icon: Settings },
-] as const;
+const icons: Record<AdminNavItem["icon"], LucideIcon> = {
+  dashboard: LayoutDashboard,
+  products: Package,
+  packages: Boxes,
+  gallery: Image,
+  faq: HelpCircle,
+  categories: Tags,
+  inbox: Inbox,
+  calendar: Calendar,
+  price: FileText,
+  audit: History,
+  settings: Settings,
+};
 
 export function AdminNav({
+  items,
   orientation = "vertical",
 }: {
+  items: AdminNavItem[];
   orientation?: "vertical" | "horizontal";
 }) {
   const pathname = usePathname();
@@ -49,36 +52,24 @@ export function AdminNav({
       )}
     >
       {items.map((item) => {
-        const Icon = item.icon;
-        const href = "href" in item ? item.href : undefined;
+        const Icon = icons[item.icon];
         const active =
-          href &&
-          (pathname === href ||
-            (href !== "/admin" && pathname.startsWith(`${href}/`)));
-
-        const className = cn(
-          "flex items-center gap-2 rounded-md text-sm font-medium transition-colors",
-          horizontal ? "shrink-0 px-3 py-2" : "px-3 py-2.5",
-          active ? "bg-sand font-semibold text-cocoa" : "text-muted-foreground",
-          href && !active ? "hover:bg-sand/70 hover:text-cocoa" : "",
-        );
-
-        if (!href) {
-          return (
-            <span key={item.label} className={className}>
-              <Icon className="size-4" aria-hidden="true" />
-              {item.label}
-              {!horizontal ? (
-                <Badge variant="default" className="ml-auto text-[10px]">
-                  Segera
-                </Badge>
-              ) : null}
-            </span>
-          );
-        }
+          pathname === item.href ||
+          (item.href !== "/admin" && pathname.startsWith(`${item.href}/`));
 
         return (
-          <Link key={item.label} href={href} className={className}>
+          <Link
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "flex items-center gap-2 rounded-md text-sm font-medium transition-colors",
+              horizontal ? "shrink-0 px-3 py-2" : "px-3 py-2.5",
+              active
+                ? "bg-sand text-cocoa font-semibold"
+                : "text-muted-foreground hover:bg-sand/70 hover:text-cocoa",
+            )}
+            aria-current={active ? "page" : undefined}
+          >
             <Icon className="size-4" aria-hidden="true" />
             {item.label}
           </Link>

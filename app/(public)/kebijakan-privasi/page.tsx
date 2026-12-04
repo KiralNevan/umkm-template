@@ -1,11 +1,16 @@
 import { PageIntro } from "@/components/layout/page-intro";
+import { brand, brandTitle } from "@/lib/brand";
+import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: "Kebijakan Privasi",
+  title: { absolute: brandTitle("Kebijakan Privasi") },
+  description: `Kebijakan privasi ${brand.name}.`,
   alternates: { canonical: "/kebijakan-privasi" },
 };
 
-export default function KebijakanPrivasiPage() {
+export default async function KebijakanPrivasiPage() {
+  const settings = await getSettings();
+
   return (
     <>
       <PageIntro
@@ -83,7 +88,7 @@ export default function KebijakanPrivasiPage() {
           <p className="mt-2">
             Untuk pertanyaan atau permintaan penghapusan data, hubungi{" "}
             <a
-              href="https://wa.me/6285100604013"
+              href={`https://wa.me/${settings.contact.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-link font-semibold underline-offset-4 hover:underline"

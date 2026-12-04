@@ -15,7 +15,13 @@ export type HeroSlide = {
   cta: string;
 };
 
-export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
+export function HeroSlider({
+  slides,
+  brandName,
+}: {
+  slides: HeroSlide[];
+  brandName: string;
+}) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<number | null>(null);
 
@@ -29,7 +35,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       className="bg-ink absolute inset-0 overflow-hidden"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Produk pilihan Toko Roti Rapi"
+      aria-label={`Produk pilihan ${brandName}`}
       onTouchStart={(event) => {
         touchStart.current = event.touches[0]?.clientX ?? null;
       }}
@@ -67,12 +73,12 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               className="from-ink/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
               aria-hidden="true"
             />
-            <div className="border-cream/30 bg-ink/70 text-cream absolute right-4 bottom-4 left-4 border p-5 backdrop-blur-sm sm:left-auto sm:w-[21rem]">
-              <p className="label-sans text-cream/65">{slide.label}</p>
+            <div className="border-cream/30 bg-ink/80 text-cream absolute right-4 bottom-4 left-4 border p-5 backdrop-blur-sm sm:left-auto sm:w-[21rem]">
+              <p className="label-sans text-cream">{slide.label}</p>
               <p className="font-display mt-2 text-2xl leading-tight">
                 {slide.title}
               </p>
-              <p className="text-cream/70 mt-1 font-serif text-sm leading-relaxed">
+              <p className="text-cream font-body mt-1 text-sm leading-relaxed">
                 {slide.text}
               </p>
               <Link
@@ -88,7 +94,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         ))}
       </div>
 
-      <div className="border-cream/30 bg-ink/75 absolute top-4 left-4 flex items-stretch border backdrop-blur-sm">
+      <div className="border-cream/30 bg-ink/80 absolute top-4 left-4 flex items-stretch border backdrop-blur-sm">
         <button
           type="button"
           onClick={() => goTo(active - 1)}
@@ -105,7 +111,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         >
           <ArrowRight className="size-4" aria-hidden="true" />
         </button>
-        <p className="text-cream/75 flex items-center px-3 font-sans text-[10px] tracking-[0.16em]">
+        <p className="text-cream flex items-center px-3 font-sans text-[10px] tracking-[0.16em]">
           {String(active + 1).padStart(2, "0")} /{" "}
           {String(slides.length).padStart(2, "0")}
         </p>

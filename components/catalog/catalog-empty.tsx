@@ -14,7 +14,7 @@ export function CatalogEmpty({
       <p className="text-cocoa font-display text-2xl">
         {hasFilter ? "Belum ada produk yang cocok." : "Katalog segera hadir."}
       </p>
-      <p className="text-muted-foreground mx-auto mt-2 max-w-md font-serif text-sm">
+      <p className="text-muted-foreground font-body mx-auto mt-2 max-w-md text-sm">
         {hasFilter
           ? "Coba hapus filter atau gunakan kata kunci lain. Admin juga bisa membantu mencarikan produk yang tersedia."
           : "Produk sedang disiapkan. Sementara itu, hubungi admin untuk ketersediaan hari ini."}

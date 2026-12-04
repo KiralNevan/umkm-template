@@ -1,10 +1,13 @@
 import Link from "next/link";
 
 import { FaqForm } from "@/components/admin/faq-form";
+import { requireFeature } from "@/lib/features";
 
 export const metadata = { title: "Tambah FAQ" };
 
 export default function NewFaqPage() {
+  requireFeature("faq");
+
   return (
     <div>
       <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">

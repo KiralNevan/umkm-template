@@ -1,12 +1,13 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import type { InquiryStatus } from "@/generated/prisma/client";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { inboxEnabled } from "@/lib/features";
 import {
   canTransitionInquiry,
   INQUIRY_STATUS_LABELS,
@@ -38,6 +39,7 @@ function appendNote(
 
 export async function updateInquiryStatus(formData: FormData) {
   const session = await requireAdminSession();
+  if (!inboxEnabled()) notFound();
   const id = Number(formData.get("id"));
   const status = String(formData.get("status") ?? "") as InquiryStatus;
   const note = String(formData.get("note") ?? "");
@@ -84,6 +86,7 @@ export async function updateInquiryStatus(formData: FormData) {
 
 export async function updateInquiryNotes(formData: FormData) {
   const session = await requireAdminSession();
+  if (!inboxEnabled()) notFound();
   const id = Number(formData.get("id"));
   const notes = String(formData.get("adminNotes") ?? "").slice(0, 5000);
 

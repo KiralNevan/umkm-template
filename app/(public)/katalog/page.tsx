@@ -6,13 +6,14 @@ import { ProductGrid } from "@/components/catalog/product-grid";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { brand, brandTitle } from "@/lib/brand";
+import { features } from "@/lib/features";
 import { getPublicCategories, getPublicProducts } from "@/lib/queries/products";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: "Katalog",
-  description:
-    "Katalog roti klasik, jajan pasar, kletikan, frozen food, snack box, tampahan, hantaran, dan parcel Toko Roti Rapi Semarang.",
+  title: { absolute: brandTitle("Katalog") },
+  description: `Katalog produk ${brand.name}.`,
   alternates: { canonical: "/katalog" },
 };
 
@@ -44,8 +45,8 @@ export default async function KatalogPage({
     <>
       <PageIntro
         eyebrow="Katalog"
-        title="Roti, jajan pasar, dan camilan khas Kauman."
-        description="Dibuat segar setiap pagi. Stok harian terbatas; harga dan ketersediaan final dikonfirmasi admin."
+        title={`Katalog ${brand.name}.`}
+        description={`Produk pilihan ${brand.name}. Stok dan ketersediaan final dikonfirmasi admin.`}
       />
 
       <div className="mx-auto max-w-[1440px] px-5 py-10 lg:px-10 lg:py-14">
@@ -61,7 +62,7 @@ export default async function KatalogPage({
             <Input
               name="q"
               defaultValue={q}
-              placeholder="Cari roti, jajan pasar, atau camilan…"
+              placeholder="Cari produk…"
               aria-label="Cari produk"
               className="sm:max-w-md"
             />
@@ -107,16 +108,25 @@ export default async function KatalogPage({
           )}
         </div>
 
-        <p className="text-muted-foreground border-border mt-10 border-t pt-4 font-serif text-xs leading-relaxed">
-          Untuk pesanan besar atau paket acara, gunakan{" "}
-          <Link
-            href="/pesan-paket"
-            className="text-link font-semibold underline underline-offset-2"
-          >
-            simulator paket
-          </Link>
-          . Harga GrabFood dapat berbeda dari harga toko.
-        </p>
+        {features.events || settings.links.grabFood ? (
+          <p className="text-muted-foreground border-border font-body mt-10 border-t pt-4 text-xs leading-relaxed">
+            {features.events ? (
+              <>
+                Untuk pesanan besar atau paket acara, gunakan{" "}
+                <Link
+                  href="/pesan-paket"
+                  className="text-link font-semibold underline underline-offset-2"
+                >
+                  simulator paket
+                </Link>
+                .{" "}
+              </>
+            ) : null}
+            {settings.links.grabFood
+              ? "Harga GrabFood dapat berbeda dari harga toko."
+              : null}
+          </p>
+        ) : null}
       </div>
     </>
   );

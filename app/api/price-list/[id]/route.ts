@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { brand } from "@/lib/brand";
 import { getDb } from "@/lib/db";
 import { buildPriceListData, type PriceListData } from "@/lib/price-list";
 import { renderPriceListPdf } from "@/lib/price-list-pdf";
@@ -37,7 +38,7 @@ export async function GET(
   }
 
   const pdf = await renderPriceListPdf(data);
-  const filename = `daftar-harga-roti-rapi-${row.version.replace(/[^A-Za-z0-9._-]/g, "-")}.pdf`;
+  const filename = `daftar-harga-${brand.slug}-${row.version.replace(/[^A-Za-z0-9._-]/g, "-")}.pdf`;
 
   return new Response(Buffer.from(pdf), {
     headers: {

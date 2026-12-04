@@ -11,6 +11,13 @@ import type { GalleryActionState } from "@/lib/validations/gallery";
 
 import { saveGallery } from "@/app/(admin)/admin/(dashboard)/galeri/actions";
 
+export type GalleryCategoryLabels = Record<
+  "TAMPAHAN" | "HANTARAN" | "PARCEL",
+  string
+>;
+
+const galleryCategories = ["TAMPAHAN", "HANTARAN", "PARCEL"] as const;
+
 export type GalleryFormValues = {
   id: number;
   title: string;
@@ -42,7 +49,15 @@ function FieldError({
   );
 }
 
-export function GalleryForm({ item }: { item?: GalleryFormValues }) {
+export function GalleryForm({
+  item,
+  categoryLabels,
+  seasonalEnabled,
+}: {
+  item?: GalleryFormValues;
+  categoryLabels: GalleryCategoryLabels;
+  seasonalEnabled: boolean;
+}) {
   const [state, formAction, pending] = useActionState(
     saveGallery,
     initialState,
@@ -69,7 +84,7 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
               id="title"
               name="title"
               defaultValue={item?.title ?? ""}
-              placeholder="Contoh: Tampahan Getuk Komplit"
+              placeholder="Contoh: Nama item galeri"
               required
               maxLength={120}
             />
@@ -85,9 +100,11 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
                 defaultValue={item?.category ?? "TAMPAHAN"}
                 className="border-border bg-surface text-foreground h-11 w-full rounded-md border px-3 text-base shadow-sm outline-none"
               >
-                <option value="TAMPAHAN">Tampahan</option>
-                <option value="HANTARAN">Hantaran</option>
-                <option value="PARCEL">Parcel</option>
+                {galleryCategories.map((category) => (
+                  <option key={category} value={category}>
+                    {categoryLabels[category]}
+                  </option>
+                ))}
               </select>
               <FieldError state={state} name="category" />
             </div>
@@ -113,8 +130,8 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
               defaultValue={item?.caption ?? ""}
               rows={3}
               maxLength={300}
-              placeholder="Contoh: getuk, wajik, lapis, dan jajan pasar."
-              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+              placeholder="Contoh: isi paket dan detail produk."
+              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             />
             <FieldError state={state} name="caption" />
           </div>
@@ -176,20 +193,22 @@ export function GalleryForm({ item }: { item?: GalleryFormValues }) {
               </span>
             </label>
 
-            <label className="flex items-start gap-2 text-sm">
-              <input
-                type="checkbox"
-                name="isSeasonal"
-                defaultChecked={item?.isSeasonal ?? false}
-                className="border-border mt-0.5 size-4 rounded"
-              />
-              <span>
-                <span className="text-cocoa font-medium">Item musiman</span>
-                <span className="text-muted-foreground block text-xs">
-                  Tampil dengan label musiman saat mode aktif.
+            {seasonalEnabled ? (
+              <label className="flex items-start gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  name="isSeasonal"
+                  defaultChecked={item?.isSeasonal ?? false}
+                  className="border-border mt-0.5 size-4 rounded"
+                />
+                <span>
+                  <span className="text-cocoa font-medium">Item musiman</span>
+                  <span className="text-muted-foreground block text-xs">
+                    Tampil dengan label musiman saat mode aktif.
+                  </span>
                 </span>
-              </span>
-            </label>
+              </label>
+            ) : null}
           </div>
 
           <div className="border-border flex flex-col gap-2 border-t pt-4 sm:flex-row">

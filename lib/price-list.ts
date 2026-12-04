@@ -1,4 +1,6 @@
+import { brand } from "@/lib/brand";
 import { getDb } from "@/lib/db";
+import { features } from "@/lib/features";
 import { getSettings } from "@/lib/settings";
 
 export type PriceListProduct = {
@@ -28,6 +30,7 @@ export type PriceListPackage = {
 };
 
 export type PriceListData = {
+  brandName: string;
   version: string;
   validFrom: string;
   validUntil: string | null;
@@ -53,7 +56,7 @@ export async function buildPriceListData(meta: {
   validFrom: string;
   validUntil: string | null;
 }): Promise<PriceListData> {
-  const [settings, products, packages] = await Promise.all([
+  const [settings, products] = await Promise.all([
     getSettings(),
     getDb().product.findMany({
       where: { isAvailable: true },
@@ -64,13 +67,17 @@ export async function buildPriceListData(meta: {
       ],
       include: { category: { select: { name: true } } },
     }),
-    getDb().packageTemplate.findMany({
-      where: { isActive: true },
-      orderBy: [{ type: "asc" }, { sortOrder: "asc" }, { tier: "asc" }],
-    }),
   ]);
 
+  const packages = features.events
+    ? await getDb().packageTemplate.findMany({
+        where: { isActive: true },
+        orderBy: [{ type: "asc" }, { sortOrder: "asc" }, { tier: "asc" }],
+      })
+    : [];
+
   return {
+    brandName: brand.name,
     version: meta.version,
     validFrom: meta.validFrom,
     validUntil: meta.validUntil,

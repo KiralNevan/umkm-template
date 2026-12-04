@@ -1,6 +1,6 @@
 # TODO — Website Toko Roti Rapi
 
-Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen ini tidak menggantikan plan; ia adalah daftar eksekusi yang bisa dicentang.
+Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/` di root repositori. Dokumen ini adalah arsip contoh instance Toko Roti Rapi; template memakai `docs/BRANDING.md`, `docs/MODULES.md`, dan `docs/DEPLOY.md`.
 
 **Terakhir diperbarui:** 3 Desember 2026
 **Status proyek:** Perencanaan selesai, implementasi belum dimulai.
@@ -53,7 +53,7 @@ Tracker tunggal untuk seluruh pekerjaan MVP. Sumber detail: `plans/`. Dokumen in
 
 ## 3. M0 — Foundation
 
-Plan: [`plans/00-foundation.md`](plans/00-foundation.md)
+Plan: [`plans/00-foundation.md`](../../../plans/00-foundation.md)
 
 - [x] **M0-01** Inisialisasi repo, `pnpm`, dan versi Node yang dikunci. — Node 24.15, pnpm 12.25.1, branch `feat/foundation`.
 - [x] **M0-02** Scaffold Next.js 16 App Router + TypeScript strict. — Next 16.4.6, React 19.3.
@@ -92,7 +92,7 @@ Plan: [`plans/00-foundation.md`](plans/00-foundation.md)
 
 ### 4.1 Katalog Produk (01)
 
-Plan: [`plans/01-katalog-produk.md`](plans/01-katalog-produk.md)
+Plan: [`plans/01-katalog-produk.md`](../../../plans/01-katalog-produk.md)
 
 - [~] **M1-CAT-01** Finalisasi delapan kategori dan slug bersama pemilik. — Delapan kategori sudah di seed; konfirmasi pemilik belum.
 - [x] **M1-CAT-02** Buat query `getCategories`/`getProducts` + DTO.
@@ -106,7 +106,7 @@ Plan: [`plans/01-katalog-produk.md`](plans/01-katalog-produk.md)
 
 ### 4.2 Rute GrabFood (04)
 
-Plan: [`plans/04-rute-grabfood.md`](plans/04-rute-grabfood.md)
+Plan: [`plans/04-rute-grabfood.md`](../../../plans/04-rute-grabfood.md)
 
 - [x] **M1-GRB-01** Tambahkan setting `links.grabFood` + validasi URL.
 - [x] **M1-GRB-02** Tampilkan tombol hanya untuk produk `READY` dan tersedia.
@@ -116,7 +116,7 @@ Plan: [`plans/04-rute-grabfood.md`](plans/04-rute-grabfood.md)
 
 ### 4.3 Galeri Acara (05)
 
-Plan: [`plans/05-galeri-acara.md`](plans/05-galeri-acara.md)
+Plan: [`plans/05-galeri-acara.md`](../../../plans/05-galeri-acara.md)
 
 - [~] **M1-GAL-01** Finalisasi kategori dan contoh konten. — Kategori selesai; contoh masih 1 item.
 - [x] **M1-GAL-02** Buat query `getGalleries` + DTO.
@@ -128,7 +128,7 @@ Plan: [`plans/05-galeri-acara.md`](plans/05-galeri-acara.md)
 
 ### 4.4 Operasional & Lokasi (07)
 
-Plan: [`plans/07-operasional-lokasi.md`](plans/07-operasional-lokasi.md)
+Plan: [`plans/07-operasional-lokasi.md`](../../../plans/07-operasional-lokasi.md)
 
 - [ ] **M1-OPS-01** Konfirmasi jam buka final dan hari libur.
 - [x] **M1-OPS-02** Tambahkan settings `hours`, `payments`, `contact`.
@@ -140,7 +140,7 @@ Plan: [`plans/07-operasional-lokasi.md`](plans/07-operasional-lokasi.md)
 
 ### 4.5 FAQ Publik (15)
 
-Plan: [`plans/15-faq-publik.md`](plans/15-faq-publik.md)
+Plan: [`plans/15-faq-publik.md`](../../../plans/15-faq-publik.md)
 
 - [~] **M1-FAQ-01** Kumpulkan 15–20 pertanyaan dari admin/WA. — Baru 1 pertanyaan.
 - [ ] **M1-FAQ-02** Finalisasi jawaban bersama pemilik.
@@ -152,7 +152,7 @@ Plan: [`plans/15-faq-publik.md`](plans/15-faq-publik.md)
 
 ### 4.6 SEO & Structured Data (14)
 
-Plan: [`plans/14-seo-structured-data.md`](plans/14-seo-structured-data.md)
+Plan: [`plans/14-seo-structured-data.md`](../../../plans/14-seo-structured-data.md)
 
 - [~] **M1-SEO-01** Kunci domain dan NAP. — NAP konsisten; domain final belum.
 - [~] **M1-SEO-02** Buat helper `buildMetadata`. — Metadata inline per halaman; helper belum.
@@ -166,7 +166,7 @@ Plan: [`plans/14-seo-structured-data.md`](plans/14-seo-structured-data.md)
 
 ### 4.7 Beranda & Tentang (16)
 
-Plan: [`plans/16-beranda-tentang.md`](plans/16-beranda-tentang.md)
+Plan: [`plans/16-beranda-tentang.md`](../../../plans/16-beranda-tentang.md)
 
 - [~] **M1-HOME-01** Pilih foto hero, produk, dan suasana toko. — Hero dipilih; foto suasana toko belum.
 - [~] **M1-HOME-02** Finalisasi copy hero dan timeline tiga generasi. — Copy hero selesai; timeline belum.
@@ -206,7 +206,7 @@ Plan: [`plans/16-beranda-tentang.md`](plans/16-beranda-tentang.md)
 
 ### 5.1 Kalender Kapasitas (12)
 
-Plan: [`plans/12-kalender-kapasitas.md`](plans/12-kalender-kapasitas.md)
+Plan: [`plans/12-kalender-kapasitas.md`](../../../plans/12-kalender-kapasitas.md)
 
 - [~] **M2-CAL-01** Finalisasi model `ProductionCalendar` dan settings kapasitas. - Struktur selesai; nilai kuota final menunggu pemilik.
 - [x] **M2-CAL-02** Buat query `getCapacity` + agregasi inquiry aktif. - `getCapacityRange`, `getAvailability`, status NEW-DONE.
@@ -221,7 +221,7 @@ Plan: [`plans/12-kalender-kapasitas.md`](plans/12-kalender-kapasitas.md)
 
 ### 5.2 Simulator Paket (02)
 
-Plan: [`plans/02-simulator-paket.md`](plans/02-simulator-paket.md)
+Plan: [`plans/02-simulator-paket.md`](../../../plans/02-simulator-paket.md)
 
 - [~] **M2-SIM-01** Konfirmasi MOQ, H-, harga tier, dan kapasitas. - Nilai masih data CMS/placeholder; menunggu pemilik.
 - [x] **M2-SIM-02** Pastikan field `packagingPrice`/`drinkPrice` tersedia.
@@ -237,7 +237,7 @@ Plan: [`plans/02-simulator-paket.md`](plans/02-simulator-paket.md)
 
 ### 5.3 Rekap WhatsApp (03)
 
-Plan: [`plans/03-rekap-whatsapp.md`](plans/03-rekap-whatsapp.md)
+Plan: [`plans/03-rekap-whatsapp.md`](../../../plans/03-rekap-whatsapp.md)
 
 - [x] **M2-WA-01** Finalisasi skema Zod inquiry.
 - [x] **M2-WA-02** Implementasikan `normalizePhone`, `buildInquiryMessage`, `buildWaUrl` + test. - 7 unit test.
@@ -249,7 +249,7 @@ Plan: [`plans/03-rekap-whatsapp.md`](plans/03-rekap-whatsapp.md)
 
 ### 5.4 Halaman Instansi & RFQ (06)
 
-Plan: [`plans/06-halaman-instansi-rfq.md`](plans/06-halaman-instansi-rfq.md)
+Plan: [`plans/06-halaman-instansi-rfq.md`](../../../plans/06-halaman-instansi-rfq.md)
 
 - [~] **M2-RFQ-01** Kumpulkan dan verifikasi dokumen legal/pajak. - Data dari settings; dokumen asli belum diverifikasi.
 - [~] **M2-RFQ-02** Finalisasi konten, bukti, dan angka pengadaan. - Konten aman tanpa klaim; bukti/angka menunggu pemilik.
@@ -264,7 +264,7 @@ Plan: [`plans/06-halaman-instansi-rfq.md`](plans/06-halaman-instansi-rfq.md)
 
 ### 5.5 Daftar Harga PDF (13)
 
-Plan: [`plans/13-daftar-harga-pdf.md`](plans/13-daftar-harga-pdf.md)
+Plan: [`plans/13-daftar-harga-pdf.md`](../../../plans/13-daftar-harga-pdf.md)
 
 - [~] **M2-PDF-01** Finalisasi data wajib di PDF. - Field wajib ada; persetujuan pemilik belum.
 - [x] **M2-PDF-02** Buat `buildPriceListData` + validasi.
@@ -285,7 +285,7 @@ Plan: [`plans/13-daftar-harga-pdf.md`](plans/13-daftar-harga-pdf.md)
 
 ### 6.1 CMS Admin (08)
 
-Plan: [`plans/08-cms-admin.md`](plans/08-cms-admin.md)
+Plan: [`plans/08-cms-admin.md`](../../../plans/08-cms-admin.md)
 
 - [x] **M3-CMS-01** Finalisasi skema validasi produk/paket/galeri/FAQ. — Empat skema Zod selesai + unit test.
 - [x] **M3-CMS-02** Buat layout admin + proteksi session.
@@ -302,7 +302,7 @@ Plan: [`plans/08-cms-admin.md`](plans/08-cms-admin.md)
 
 ### 6.2 Inbox & Log Inquiry (09)
 
-Plan: [`plans/09-inbox-inquiry.md`](plans/09-inbox-inquiry.md)
+Plan: [`plans/09-inbox-inquiry.md`](../../../plans/09-inbox-inquiry.md)
 
 - [x] **M3-INB-01** Finalisasi state machine dan hak akses. - Maju, batal, DONE hanya dari CONFIRMED.
 - [x] **M3-INB-02** Buat query daftar/detail + DTO.
@@ -316,7 +316,7 @@ Plan: [`plans/09-inbox-inquiry.md`](plans/09-inbox-inquiry.md)
 
 ### 6.3 Pengaturan Situs (10)
 
-Plan: [`plans/10-pengaturan-situs.md`](plans/10-pengaturan-situs.md)
+Plan: [`plans/10-pengaturan-situs.md`](../../../plans/10-pengaturan-situs.md)
 
 - [x] **M3-SET-01** Definisikan key dan skema Zod.
 - [x] **M3-SET-02** Buat `getSettings` + default aman.
@@ -328,7 +328,7 @@ Plan: [`plans/10-pengaturan-situs.md`](plans/10-pengaturan-situs.md)
 
 ### 6.4 Privasi & Consent (11)
 
-Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
+Plan: [`plans/11-privasi-consent.md`](../../../plans/11-privasi-consent.md)
 
 - [~] **M3-PRV-01** Susun kebijakan privasi dan kontak privasi. — Draf diperluas; review pemilik belum.
 - [x] **M3-PRV-02** Tambahkan `consentVersion` ke skema. — Migrasi `add_inquiry_consent_version`.
@@ -342,7 +342,7 @@ Plan: [`plans/11-privasi-consent.md`](plans/11-privasi-consent.md)
 
 ### 6.5 Login Google & Akun Pelanggan (17)
 
-Plan: [`plans/17-login-google-dan-akun-pelanggan.md`](plans/17-login-google-dan-akun-pelanggan.md)
+Plan: [`plans/17-login-google-dan-akun-pelanggan.md`](../../../plans/17-login-google-dan-akun-pelanggan.md)
 
 - [~] **M3-AUTH-01** Perbaiki `requireAdminSession` agar memeriksa role + `isActive`; test regresi `CUSTOMER` ditolak. — Role dan isActive dicek; Role.CUSTOMER belum ada (plan 17).
 - [ ] **M3-AUTH-02** Tambah env Google, OAuth client, dan consent screen (local/staging).

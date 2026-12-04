@@ -1,11 +1,13 @@
 import { Download, Search } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { InquiryStatus, InquiryType } from "@/generated/prisma/client";
+import { features, inboxEnabled } from "@/lib/features";
 import { formatDateTimeId, formatDateId, formatRupiah } from "@/lib/format";
 import {
   INQUIRY_STATUS_LABELS,
@@ -29,7 +31,11 @@ const statuses: InquiryStatus[] = [
   "CANCELLED",
 ];
 
-const types: InquiryType[] = ["CUSTOM_BOX", "RFQ", "HANTARAN"];
+const types: InquiryType[] = [
+  "CUSTOM_BOX",
+  ...(features.b2b ? (["RFQ"] as InquiryType[]) : []),
+  "HANTARAN",
+];
 
 function queryString(values: Record<string, string | undefined>): string {
   const params = new URLSearchParams();
@@ -54,6 +60,7 @@ export default async function AdminInboxPage({
   }>;
 }) {
   await connection();
+  if (!inboxEnabled()) notFound();
   const params = await searchParams;
   const status = statuses.includes(params.status as InquiryStatus)
     ? (params.status as InquiryStatus)
@@ -87,8 +94,12 @@ export default async function AdminInboxPage({
           </p>
           <h1 className="text-cocoa mt-2 text-3xl font-semibold">Inbox</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
-            Semua permintaan dari simulator paket dan formulir instansi. Ubah
-            status setelah menghubungi pemesan.
+            {features.events && features.b2b
+              ? "Semua permintaan dari simulator paket dan formulir instansi."
+              : features.events
+                ? "Semua permintaan dari simulator paket."
+                : "Semua permintaan dari formulir instansi."}{" "}
+            Ubah status setelah menghubungi pemesan.
           </p>
         </div>
         <a
@@ -113,9 +124,11 @@ export default async function AdminInboxPage({
         <span className="border-border text-muted-foreground rounded-full border px-3 py-1">
           {summary.activeCount} aktif
         </span>
-        <span className="border-border text-muted-foreground rounded-full border px-3 py-1">
-          {summary.rfqCount} RFQ instansi
-        </span>
+        {features.b2b ? (
+          <span className="border-border text-muted-foreground rounded-full border px-3 py-1">
+            {summary.rfqCount} RFQ instansi
+          </span>
+        ) : null}
         <span className="border-border text-muted-foreground rounded-full border px-3 py-1">
           {summary.total} total
         </span>

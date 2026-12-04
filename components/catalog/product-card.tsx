@@ -75,7 +75,7 @@ export function ProductCard({
           {product.name}
         </h3>
         {product.description ? (
-          <p className="text-muted-foreground mt-2 line-clamp-2 font-serif text-sm leading-relaxed">
+          <p className="text-muted-foreground font-body mt-2 line-clamp-2 text-sm leading-relaxed">
             {product.description}
           </p>
         ) : null}
@@ -86,7 +86,7 @@ export function ProductCard({
               ? `${formatRupiah(product.priceMin)} – ${formatRupiah(product.priceMax)}`
               : `Mulai ${formatRupiah(product.priceMin)}`}
           </p>
-          <p className="text-muted-foreground mt-1 font-serif text-xs">
+          <p className="text-muted-foreground font-body mt-1 text-xs">
             per {product.unit}
             {product.priceNote ? ` · ${product.priceNote}` : ""}
           </p>
@@ -109,7 +109,7 @@ export function ProductCard({
           </a>
 
           {readyWithGrab && grabFoodUrl ? (
-            <p className="text-muted-foreground mt-2 font-serif text-[11px] leading-relaxed">
+            <p className="text-muted-foreground font-body mt-2 text-[11px] leading-relaxed">
               Harga dan ketersediaan di GrabFood dapat berbeda.
             </p>
           ) : null}

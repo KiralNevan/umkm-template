@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { DAY_KEYS, getSettings, type DayKey } from "@/lib/settings";
 import { jsonLdString, siteUrl } from "@/lib/seo";
 
@@ -26,8 +27,8 @@ export async function LocalBusinessJsonLd() {
 
   const data = {
     "@context": "https://schema.org",
-    "@type": "Bakery",
-    name: "Toko Roti Rapi",
+    "@type": brand.schemaType,
+    name: brand.name,
     legalName: settings.legal.entity,
     url,
     telephone: settings.contact.phone,
@@ -36,8 +37,7 @@ export async function LocalBusinessJsonLd() {
     address: {
       "@type": "PostalAddress",
       streetAddress: settings.legal.address,
-      addressLocality: "Semarang",
-      addressRegion: "Jawa Tengah",
+      addressLocality: brand.location.city,
       addressCountry: "ID",
     },
     openingHoursSpecification,

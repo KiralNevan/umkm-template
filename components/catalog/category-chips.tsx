@@ -29,10 +29,10 @@ export function CategoryChips({
         href={buildHref(undefined, q)}
         aria-current={!active ? "page" : undefined}
         className={cn(
-          "inline-flex min-h-10 shrink-0 items-center border px-4 font-sans text-[10px] font-medium tracking-[0.14em] uppercase transition-colors",
+          "inline-flex min-h-10 shrink-0 items-center border px-4 font-sans text-[10px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           !active
             ? "cut-corners border-cocoa bg-cocoa text-cream"
-            : "border-border bg-surface text-cocoa hover:border-cocoa",
+            : "border-control-border bg-surface text-cocoa hover:border-cocoa",
         )}
       >
         Semua
@@ -43,10 +43,10 @@ export function CategoryChips({
           href={buildHref(category.slug, q)}
           aria-current={active === category.slug ? "page" : undefined}
           className={cn(
-            "inline-flex min-h-10 shrink-0 items-center border px-4 font-sans text-[10px] font-medium tracking-[0.14em] uppercase transition-colors",
+            "inline-flex min-h-10 shrink-0 items-center border px-4 font-sans text-[10px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
             active === category.slug
               ? "cut-corners border-cocoa bg-cocoa text-cream"
-              : "border-border bg-surface text-cocoa hover:border-cocoa",
+              : "border-control-border bg-surface text-cocoa hover:border-cocoa",
           )}
         >
           {category.name}

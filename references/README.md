@@ -1,6 +1,6 @@
 # Referensi Desain — Screenshot
 
-Folder ini menyimpan screenshot referensi untuk analisis desain. Dokumen analisisnya ada di [`../design-references.md`](../design-references.md).
+Folder ini menyimpan screenshot referensi untuk analisis desain. Dokumen analisisnya ada di [`../docs/examples/toko-roti-rapi/design-references.md`](../docs/examples/toko-roti-rapi/design-references.md).
 
 | File | Situs | Catatan |
 | :--- | :--- | :--- |

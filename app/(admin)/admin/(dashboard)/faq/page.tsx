@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DeleteFaqButton } from "@/components/admin/delete-faq-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { requireFeature } from "@/lib/features";
 import { getAdminFaqs } from "@/lib/queries/admin-faqs";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,8 @@ export default async function AdminFaqPage({
 }: {
   searchParams: Promise<{ saved?: string }>;
 }) {
+  requireFeature("faq");
+
   const params = await searchParams;
   const saved = typeof params.saved === "string" ? params.saved : "";
   const items = await getAdminFaqs();

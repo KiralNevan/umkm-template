@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -22,18 +23,17 @@ export default function GlobalError({
         Halaman ini sedang bermasalah.
       </h1>
       <p className="text-muted-foreground mt-3 text-base">
-        Silakan coba lagi. Jika masih gagal, hubungi admin melalui WhatsApp.
+        Silakan coba lagi. Jika masih gagal, hubungi admin melalui halaman
+        kontak.
       </p>
       <div className="mt-6 flex gap-3">
         <Button onClick={reset}>Coba lagi</Button>
-        <a
-          href="https://wa.me/6285100604013"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/tentang"
           className="border-cocoa/40 text-cocoa hover:bg-cream inline-flex min-h-11 items-center justify-center border px-5 font-sans text-[11px] font-medium tracking-[0.14em] uppercase"
         >
-          WhatsApp admin
-        </a>
+          Informasi kontak
+        </Link>
       </div>
     </main>
   );

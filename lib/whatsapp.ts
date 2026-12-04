@@ -22,13 +22,16 @@ export type InquiryMessageInput = {
   notes?: string | null;
 };
 
-export function buildInquiryMessage(input: InquiryMessageInput): string {
+export function buildInquiryMessage(
+  input: InquiryMessageInput,
+  businessName: string,
+): string {
   const method =
     input.method === "PICKUP" ? "Ambil di toko" : "Antar ke alamat";
   const notes = input.notes?.trim() ? input.notes.trim().slice(0, 300) : "-";
 
   return [
-    "Halo Toko Roti Rapi, saya ingin memesan.",
+    `Halo ${businessName}, saya ingin memesan.`,
     "",
     `Kode: ${input.code}`,
     `Nama: ${input.customerName}`,

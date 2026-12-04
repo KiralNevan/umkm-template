@@ -1,13 +1,14 @@
 import { Plus } from "lucide-react";
 
 import { PageIntro } from "@/components/layout/page-intro";
+import { brand, brandTitle } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 import { getPublicFaqs, type PublicFaq } from "@/lib/queries/faqs";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: "FAQ",
-  description:
-    "Pertanyaan umum tentang pemesanan, pengiriman, pembayaran, dan paket Toko Roti Rapi Semarang.",
+  title: { absolute: brandTitle("FAQ") },
+  description: `Pertanyaan umum tentang pemesanan, pengiriman, dan pembayaran di ${brand.name}.`,
   alternates: { canonical: "/faq" },
 };
 
@@ -22,6 +23,8 @@ function groupFaqs(faqs: PublicFaq[]) {
 }
 
 export default async function FaqPage() {
+  requireFeature("faq");
+
   const [faqs, settings] = await Promise.all([getPublicFaqs(), getSettings()]);
   const groups = groupFaqs(faqs);
 
@@ -49,7 +52,7 @@ export default async function FaqPage() {
 
       <PageIntro
         eyebrow="Bantuan"
-        title="Pertanyaan yang sering diajukan."
+        title={`FAQ ${brand.name}.`}
         description="Belum menemukan jawaban? Hubungi admin melalui WhatsApp; admin akan mengecek ketersediaan dan kebutuhan acara Anda."
       />
 
@@ -59,7 +62,7 @@ export default async function FaqPage() {
             <p className="text-cocoa font-display text-xl">
               FAQ sedang disiapkan.
             </p>
-            <p className="text-muted-foreground mt-2 font-serif text-sm">
+            <p className="text-muted-foreground font-body mt-2 text-sm">
               Sementara itu, silakan hubungi admin untuk pertanyaan Anda.
             </p>
           </div>
@@ -80,7 +83,7 @@ export default async function FaqPage() {
                           aria-hidden="true"
                         />
                       </summary>
-                      <p className="text-muted-foreground mt-3 max-w-2xl font-serif text-sm leading-relaxed md:text-base">
+                      <p className="text-muted-foreground font-body mt-3 max-w-2xl text-sm leading-relaxed md:text-base">
                         {faq.answer}
                       </p>
                     </details>
@@ -94,7 +97,7 @@ export default async function FaqPage() {
         <div className="bg-cocoa text-cream mt-12 flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="label-sans text-cream/70">Masih ada pertanyaan?</p>
-            <p className="text-cream/75 mt-2 max-w-md font-serif text-sm leading-relaxed">
+            <p className="text-cream/75 font-body mt-2 max-w-md text-sm leading-relaxed">
               Admin akan membantu menjawab dan mengecek ketersediaan produk
               maupun tanggal acara.
             </p>

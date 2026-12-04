@@ -18,16 +18,17 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { RfqForm } from "@/components/rfq/rfq-form";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { brand, brandTitle } from "@/lib/brand";
 import { jakartaDateString } from "@/lib/date";
+import { features, requireFeature } from "@/lib/features";
 import { formatDateId } from "@/lib/format";
 import { getActivePriceList } from "@/lib/queries/price-lists";
 import { jsonLdString } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = {
-  title: "Layanan Instansi",
-  description:
-    "Konsumsi rapat, seminar, wisuda, dan pengadaan kantor dari CV. Toko Rapi, Semarang. Minta penawaran resmi dan daftar harga bertanggal.",
+  title: { absolute: brandTitle("Layanan Instansi") },
+  description: `Layanan pengadaan dan konsumsi instansi dari ${brand.name}, ${brand.location.city}.`,
   alternates: { canonical: "/instansi" },
 };
 
@@ -80,10 +81,12 @@ const processSteps = [
 ];
 
 export default async function InstansiPage() {
+  requireFeature("b2b");
+
   await connection();
   const [settings, priceList] = await Promise.all([
     getSettings(),
-    getActivePriceList(),
+    features.priceList ? getActivePriceList() : Promise.resolve(null),
   ]);
   const today = jakartaDateString();
   const usablePriceList = priceList && !priceList.expired ? priceList : null;
@@ -100,40 +103,44 @@ export default async function InstansiPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }}
-      />
+      {features.faq ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }}
+        />
+      ) : null}
 
       <PageIntro
         eyebrow="Layanan instansi"
         title="Konsumsi rapat, seminar, dan pengadaan kantor."
-        description="CV. Toko Rapi melayani kebutuhan konsumsi untuk kantor, kampus, dan instansi di Semarang. Sampaikan kebutuhan Anda; admin akan memeriksa kapasitas dan menyiapkan penawaran resmi."
+        description={`${brand.name} melayani kebutuhan konsumsi untuk kantor, kampus, dan instansi di ${brand.location.city}. Sampaikan kebutuhan Anda; admin akan memeriksa kapasitas dan menyiapkan penawaran resmi.`}
       >
         <div className="flex flex-wrap gap-3">
           <a href="#rfq" className={buttonVariants()}>
             Minta Penawaran
           </a>
-          {usablePriceList ? (
-            <a
-              href={`/api/price-list/${usablePriceList.id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              <FileText className="size-4" aria-hidden="true" />
-              Unduh Daftar Harga
-            </a>
-          ) : (
-            <a
-              href={`https://wa.me/${settings.contact.whatsapp}?text=${encodeURIComponent("Halo, saya ingin meminta daftar harga untuk instansi.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Minta Daftar Harga
-            </a>
-          )}
+          {features.priceList ? (
+            usablePriceList ? (
+              <a
+                href={`/api/price-list/${usablePriceList.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: "secondary" })}
+              >
+                <FileText className="size-4" aria-hidden="true" />
+                Unduh Daftar Harga
+              </a>
+            ) : (
+              <a
+                href={`https://wa.me/${settings.contact.whatsapp}?text=${encodeURIComponent("Halo, saya ingin meminta daftar harga untuk instansi.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: "secondary" })}
+              >
+                Minta Daftar Harga
+              </a>
+            )
+          ) : null}
         </div>
       </PageIntro>
 
@@ -143,12 +150,14 @@ export default async function InstansiPage() {
             {
               icon: Building2,
               title: "Badan usaha jelas",
-              text: `${settings.legal.entity}, Semarang.`,
+              text: `${settings.legal.entity}, ${brand.location.city}.`,
             },
             {
               icon: BadgeCheck,
-              title: "Sejak 1958",
-              text: "Pengalaman produksi roti dan jajan pasar.",
+              title: brand.establishedYear
+                ? `Sejak ${brand.establishedYear}`
+                : "Profil usaha",
+              text: "Pengalaman melayani pesanan harian dan acara.",
             },
             {
               icon: ReceiptText,
@@ -177,7 +186,7 @@ export default async function InstansiPage() {
                 <h2 className="text-cocoa font-display mt-5 text-lg">
                   {item.title}
                 </h2>
-                <p className="text-muted-foreground mt-1 font-serif text-xs leading-relaxed">
+                <p className="text-muted-foreground font-body mt-1 text-xs leading-relaxed">
                   {item.text}
                 </p>
               </div>
@@ -260,7 +269,8 @@ export default async function InstansiPage() {
             <ul className="text-muted-foreground mt-4 space-y-2 text-sm">
               <li className="flex gap-2">
                 <span className="bg-gold-deep mt-1.5 size-1.5 shrink-0 rounded-full" />
-                Pengiriman di Semarang dan sekitarnya sesuai kesepakatan.
+                Pengiriman di {brand.location.city} dan sekitarnya sesuai
+                kesepakatan.
               </li>
               <li className="flex gap-2">
                 <span className="bg-gold-deep mt-1.5 size-1.5 shrink-0 rounded-full" />
@@ -283,59 +293,62 @@ export default async function InstansiPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
-        <div className="border-border bg-sand/40 grid gap-6 border p-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:p-8">
-          <div>
-            <p className="label-sans text-red">Daftar harga instansi</p>
-            <h2 className="text-cocoa font-display mt-2 text-2xl">
-              {usablePriceList
-                ? `Versi ${usablePriceList.version}`
-                : "Daftar harga sedang diperbarui."}
-            </h2>
-            {usablePriceList ? (
-              <p className="text-muted-foreground mt-2 text-sm">
-                Berlaku {formatDateId(usablePriceList.validFrom)}
-                {usablePriceList.validUntil
-                  ? ` sampai ${formatDateId(usablePriceList.validUntil)}`
-                  : " sampai versi berikutnya"}
-                .
-              </p>
-            ) : (
-              <p className="text-muted-foreground mt-2 text-sm">
-                Minta daftar harga terbaru melalui admin. Penawaran khusus
-                instansi disusun setelah kebutuhan dan tanggal acara diketahui.
-              </p>
-            )}
-            {priceList?.expired ? (
-              <p className="text-danger mt-2 font-sans text-[10px] tracking-[0.1em] uppercase">
-                Versi terakhir sudah melewati tanggal berlaku. Admin sedang
-                menyiapkan pembaruan.
-              </p>
-            ) : null}
-          </div>
-          <div className="flex flex-wrap gap-3 md:justify-end">
-            {usablePriceList ? (
+      {features.priceList ? (
+        <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
+          <div className="border-border bg-sand/40 grid gap-6 border p-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:p-8">
+            <div>
+              <p className="label-sans text-red">Daftar harga instansi</p>
+              <h2 className="text-cocoa font-display mt-2 text-2xl">
+                {usablePriceList
+                  ? `Versi ${usablePriceList.version}`
+                  : "Daftar harga sedang diperbarui."}
+              </h2>
+              {usablePriceList ? (
+                <p className="text-muted-foreground mt-2 text-sm">
+                  Berlaku {formatDateId(usablePriceList.validFrom)}
+                  {usablePriceList.validUntil
+                    ? ` sampai ${formatDateId(usablePriceList.validUntil)}`
+                    : " sampai versi berikutnya"}
+                  .
+                </p>
+              ) : (
+                <p className="text-muted-foreground mt-2 text-sm">
+                  Minta daftar harga terbaru melalui admin. Penawaran khusus
+                  instansi disusun setelah kebutuhan dan tanggal acara
+                  diketahui.
+                </p>
+              )}
+              {priceList?.expired ? (
+                <p className="text-danger mt-2 font-sans text-[10px] tracking-[0.1em] uppercase">
+                  Versi terakhir sudah melewati tanggal berlaku. Admin sedang
+                  menyiapkan pembaruan.
+                </p>
+              ) : null}
+            </div>
+            <div className="flex flex-wrap gap-3 md:justify-end">
+              {usablePriceList ? (
+                <a
+                  href={`/api/price-list/${usablePriceList.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants()}
+                >
+                  <FileText className="size-4" aria-hidden="true" />
+                  Unduh PDF Harga
+                </a>
+              ) : null}
               <a
-                href={`/api/price-list/${usablePriceList.id}`}
+                href={`https://wa.me/${settings.contact.whatsapp}?text=${encodeURIComponent("Halo, saya ingin meminta penawaran khusus untuk instansi.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonVariants()}
+                className={buttonVariants({ variant: "secondary" })}
               >
-                <FileText className="size-4" aria-hidden="true" />
-                Unduh PDF Harga
+                Minta Penawaran Khusus
               </a>
-            ) : null}
-            <a
-              href={`https://wa.me/${settings.contact.whatsapp}?text=${encodeURIComponent("Halo, saya ingin meminta penawaran khusus untuk instansi.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Minta Penawaran Khusus
-            </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
         <h2 className="text-cocoa font-display text-2xl">Alur pengadaan</h2>

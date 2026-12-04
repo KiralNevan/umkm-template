@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 import {
   packageSchema,
   type PackageActionState,
@@ -35,6 +36,7 @@ export async function savePackage(
   _previousState: PackageActionState,
   formData: FormData,
 ): Promise<PackageActionState> {
+  requireFeature("events");
   const session = await requireAdminSession();
   const idValue = formData.get("id");
   const id = idValue ? Number(idValue) : null;
@@ -138,6 +140,7 @@ export async function savePackage(
 }
 
 export async function deletePackage(formData: FormData) {
+  requireFeature("events");
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   if (!Number.isFinite(id)) return;
@@ -161,6 +164,7 @@ export async function deletePackage(formData: FormData) {
 }
 
 export async function togglePackageActive(formData: FormData) {
+  requireFeature("events");
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   const next = formData.get("next") === "true";

@@ -14,6 +14,7 @@ import {
   toDbDate,
 } from "@/lib/date";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 import { formatDateId } from "@/lib/format";
 import {
   INQUIRY_STATUS_LABELS,
@@ -36,6 +37,7 @@ export default async function CalendarDatePage({
   searchParams: Promise<{ saved?: string }>;
 }) {
   await connection();
+  requireFeature("events");
   const { date } = await params;
   const query = await searchParams;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) notFound();

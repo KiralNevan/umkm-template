@@ -1,6 +1,7 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SettingsSection } from "@/components/admin/settings-section";
+import { features } from "@/lib/features";
 import { DAY_KEYS, getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Pengaturan" };
@@ -49,7 +50,8 @@ export default async function AdminSettingsPage({
       </p>
       <h1 className="text-cocoa mt-2 text-3xl font-semibold">Pengaturan</h1>
       <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
-        Ubah kontak, jam buka, tautan, mode musiman, dan data legal. Perubahan
+        Ubah kontak, jam buka, tautan
+        {features.seasonal ? ", mode musiman" : ""}, dan data legal. Perubahan
         langsung dipakai halaman publik setelah disimpan.
       </p>
 
@@ -72,7 +74,7 @@ export default async function AdminSettingsPage({
                 id="whatsapp"
                 name="whatsapp"
                 defaultValue={settings.contact.whatsapp}
-                placeholder="6285100604013"
+                placeholder="6281234567890"
                 required
               />
               <p className="text-muted-foreground text-xs">
@@ -206,42 +208,44 @@ export default async function AdminSettingsPage({
           </div>
         </SettingsSection>
 
-        <SettingsSection
-          section="seasonal"
-          title="Mode musiman"
-          description="Aktifkan saat musim parcel atau hampers. Kategori musiman akan ditampilkan."
-        >
-          <div className="space-y-4">
-            <label className="text-cocoa flex items-start gap-2 text-sm font-medium">
-              <input
-                type="checkbox"
-                name="active"
-                defaultChecked={settings.seasonal.active}
-                className="border-border mt-0.5 size-4 rounded"
-              />
-              Aktifkan mode musiman
-            </label>
-            <div className="space-y-2">
-              <Label htmlFor="label">Label musim</Label>
-              <Input
-                id="label"
-                name="label"
-                defaultValue={settings.seasonal.label}
-                maxLength={60}
-                required
-              />
+        {features.seasonal ? (
+          <SettingsSection
+            section="seasonal"
+            title="Mode musiman"
+            description="Aktifkan saat musim parcel atau hampers. Kategori musiman akan ditampilkan."
+          >
+            <div className="space-y-4">
+              <label className="text-cocoa flex items-start gap-2 text-sm font-medium">
+                <input
+                  type="checkbox"
+                  name="active"
+                  defaultChecked={settings.seasonal.active}
+                  className="border-border mt-0.5 size-4 rounded"
+                />
+                Aktifkan mode musiman
+              </label>
+              <div className="space-y-2">
+                <Label htmlFor="label">Label musim</Label>
+                <Input
+                  id="label"
+                  name="label"
+                  defaultValue={settings.seasonal.label}
+                  maxLength={60}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="note">Catatan musim</Label>
+                <Input
+                  id="note"
+                  name="note"
+                  defaultValue={settings.seasonal.note}
+                  maxLength={200}
+                />
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="note">Catatan musim</Label>
-              <Input
-                id="note"
-                name="note"
-                defaultValue={settings.seasonal.note}
-                maxLength={200}
-              />
-            </div>
-          </div>
-        </SettingsSection>
+          </SettingsSection>
+        ) : null}
 
         <SettingsSection
           section="capacity"

@@ -6,6 +6,8 @@ import { connection } from "next/server";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { brand } from "@/lib/brand";
+import { inboxEnabled } from "@/lib/features";
 import { formatDateId, formatDateTimeId, formatRupiah } from "@/lib/format";
 import {
   INQUIRY_STATUS_LABELS,
@@ -15,7 +17,6 @@ import {
   nextInquiryStatuses,
 } from "@/lib/inquiry-status";
 import { getInquiryAudit, getInquiryById } from "@/lib/queries/admin-inquiries";
-import { getSettings } from "@/lib/settings";
 import { buildWaUrl } from "@/lib/whatsapp";
 
 import { updateInquiryNotes, updateInquiryStatus } from "../actions";
@@ -40,6 +41,7 @@ export default async function InquiryDetailPage({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   await connection();
+  if (!inboxEnabled()) notFound();
   const { id: idParam } = await params;
   const query = await searchParams;
   const id = Number(idParam);
@@ -48,10 +50,7 @@ export default async function InquiryDetailPage({
   const inquiry = await getInquiryById(id);
   if (!inquiry) notFound();
 
-  const [audit, settings] = await Promise.all([
-    getInquiryAudit(String(id)),
-    getSettings(),
-  ]);
+  const audit = await getInquiryAudit(String(id));
   const details =
     inquiry.details &&
     typeof inquiry.details === "object" &&
@@ -70,9 +69,9 @@ export default async function InquiryDetailPage({
   const transitions = nextInquiryStatuses(inquiry.status);
 
   const waUrl = buildWaUrl(
-    settings.contact.whatsapp,
+    inquiry.phone,
     [
-      `Halo ${inquiry.customerName}, kami dari Toko Roti Rapi menindaklanjuti permintaan ${inquiry.code}.`,
+      `Halo ${inquiry.customerName}, kami dari ${brand.name} menindaklanjuti permintaan ${inquiry.code}.`,
       packageName ? `Paket: ${packageName}${tier ? ` (${tier})` : ""}` : null,
       inquiry.eventDate
         ? `Tanggal acara: ${formatDateId(inquiry.eventDate)}`

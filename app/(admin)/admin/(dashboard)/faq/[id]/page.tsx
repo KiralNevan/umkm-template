@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FaqForm, type FaqFormValues } from "@/components/admin/faq-form";
+import { requireFeature } from "@/lib/features";
 import { getFaqForEdit } from "@/lib/queries/admin-faqs";
 
 export const metadata = { title: "Edit FAQ" };
@@ -13,6 +14,8 @@ export default async function EditFaqPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  requireFeature("faq");
+
   const { id: rawId } = await params;
   const id = Number(rawId);
   if (!Number.isFinite(id)) notFound();

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { DeleteGalleryButton } from "@/components/admin/delete-gallery-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { brand } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 import { formatRupiah } from "@/lib/format";
 import { getAdminGalleries } from "@/lib/queries/admin-galleries";
 import { cn } from "@/lib/utils";
@@ -14,12 +16,6 @@ import { toggleGalleryActive } from "./actions";
 export const metadata = { title: "Galeri" };
 
 export const instant = false;
-
-const categoryLabels: Record<string, string> = {
-  TAMPAHAN: "Tampahan",
-  HANTARAN: "Hantaran",
-  PARCEL: "Parcel",
-};
 
 function priceLabel(min: number | null, max: number | null) {
   if (min !== null && max !== null) {
@@ -35,6 +31,8 @@ export default async function AdminGalleryPage({
 }: {
   searchParams: Promise<{ saved?: string }>;
 }) {
+  requireFeature("gallery");
+
   const params = await searchParams;
   const saved = typeof params.saved === "string" ? params.saved : "";
   const items = await getAdminGalleries();
@@ -48,8 +46,7 @@ export default async function AdminGalleryPage({
           </p>
           <h1 className="text-cocoa mt-2 text-3xl font-semibold">Galeri</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
-            Kelola foto tampahan, hantaran, dan parcel beserta kisaran harga dan
-            keterangan isinya.
+            Kelola foto portofolio beserta kisaran harga dan keterangan isinya.
           </p>
         </div>
         <Link href="/admin/galeri/baru" className={buttonVariants()}>
@@ -84,8 +81,8 @@ export default async function AdminGalleryPage({
                     colSpan={6}
                     className="text-muted-foreground px-4 py-12 text-center"
                   >
-                    Belum ada item galeri. Tambahkan contoh tampahan atau
-                    hantaran.
+                    Belum ada item galeri. Tambahkan contoh item terlebih
+                    dahulu.
                   </td>
                 </tr>
               ) : (
@@ -110,7 +107,7 @@ export default async function AdminGalleryPage({
                       ) : null}
                     </td>
                     <td className="text-muted-foreground px-4 py-3">
-                      {categoryLabels[item.category] ?? item.category}
+                      {brand.galleryLabels[item.category] ?? item.category}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       {priceLabel(item.priceMin, item.priceMax)}

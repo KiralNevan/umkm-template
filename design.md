@@ -1,11 +1,11 @@
-# Design System — Toko Roti Rapi
+# Design System — Template UMKM
 
-Panduan visual dan interaksi untuk seluruh halaman publik dan panel admin. Token di dokumen ini adalah sumber kebenaran; implementasi Tailwind mengikuti `architecture.md` dan `frontend.md`.
+Panduan visual dan interaksi untuk halaman publik dan panel admin template. Token warna berasal dari `config/themes.ts`; `design.md` ini menjelaskan cara memakainya. Identitas brand tidak ditulis di sini — lihat `config/brand.ts` dan `docs/BRANDING.md`.
 
-> **Revisi 3 Desember 2026 — arah "Rapi Editorial".**
-> Referensi visual: [buttersand.com](https://buttersand.com/). Yang diambil adalah disiplinnya, bukan warna atau asetnya: bidang gelap dengan fotografi besar, tipografi serif yang tenang, label sans geometris huruf kapital, garis rambut 1 px, grid 12 kolom, tombol bersudut potong, dan satu aksen jenuh. Palet tetap milik Toko Roti Rapi.
+> **Arah "Editorial Artisan".**
+> Referensi visual: [buttersand.com](https://buttersand.com/). Yang diambil adalah disiplinnya, bukan warna atau asetnya: fotografi besar, tipografi serif yang tenang, label sans geometris huruf kapital, garis rambut 1 px, grid 12 kolom, tombol bersudut potong, dan satu aksen jenuh. Palet mengikuti tema instance.
 >
-> **Token aktif**
+> **Token aktif (Artisan, default template)**
 >
 > | Peran | Nilai |
 > | :--- | :--- |
@@ -17,81 +17,87 @@ Panduan visual dan interaksi untuk seluruh halaman publik dan panel admin. Token
 > | Sekunder | `gold #B07D2A`, `gold-deep #7D5518` |
 > | WhatsApp / sukses | `green #245C43` |
 > | Border | `#D8C4A8` |
+> | Border kontrol | `#9C7F62` |
 >
-> **Tipografi:** `Source Serif 4` untuk headline dan body publik; `Jost` untuk label, navigasi, tombol, harga, dan UI. Body publik 17 px, line-height 1.65. Hanya dua keluarga font.
+> **Tipografi:** `Source Serif 4` untuk headline dan body tema serif; `Jost` untuk label, navigasi, tombol, harga, dan body tema `coffee`. Body publik 17 px, line-height 1.65. Hanya dua keluarga font.
 >
 > **Bentuk:** radius 0–2 px, tanpa shadow kartu, pemisah 1 px, tombol outline persegi dan CTA utama dengan `clip-path` sudut potong. Grid maksimum 1440 px; gutter 20 px mobile dan 40 px desktop.
 >
-> **Motion:** transisi slide hero 700 ms, hover foto `scale(1.03)`, dan `prefers-reduced-motion` dimatikan. Hero memakai carousel empat slide (gambar, caption, tautan) dengan kontrol sebelumnya/berikutnya dan swipe; tanpa autoplay. Tidak ada fade-up berulang di setiap section.
+> **Motion:** transisi slide hero 700 ms, hover foto `scale(1.03)`, dan `prefers-reduced-motion` dimatikan. Hero memakai carousel slide (gambar, caption, tautan) dengan kontrol sebelumnya/berikutnya dan swipe; tanpa autoplay. Tidak ada fade-up berulang di setiap section.
 >
-> Bagian 3.1, 3.2, 4, 5, dan 6 di bawah tetap menjadi catatan historis; nilai yang berlaku untuk implementasi publik adalah tabel dan aturan pada revisi ini.
+> Bagian historis di bawah tetap menjadi acuan prinsip; nilai implementasi yang berlaku adalah token di `config/themes.ts` dan `app/globals.css`.
 
 ## 1. Fondasi Brand
 
-| Aspek | Keputusan |
+Brand adalah data instance, bukan bagian template. Nilai berikut diisi di `config/brand.ts`:
+
+| Aspek | Sumber |
 | :--- | :--- |
-| **Positioning** | Toko roti dan jajan pasar legendaris Semarang sejak 1958, rapi dalam penyajian dan pesanan |
-| **Arketipe** | Penjaga Tradisi — hangat, terpercaya, teliti |
-| **Janji** | "Rasa yang sama sejak 1958, disiapkan rapi untuk acara Anda" |
-| **Kepribadian** | Hangat, rapi, berpengalaman, tidak kuno |
-| **Audiens** | Keluarga Semarang, perantau/oleh-oleh, panitia acara, pengadaan kantor/kampus |
-| **Pembeda** | Usia 67 tahun, tanpa pengawet, jajan pasar, badan hukum CV, bukti pengadaan |
+| Positioning, janji, kepribadian | `description`, `tagline`, `values` |
+| Audiens dan pembeda | Konten halaman `/tentang` dan katalog |
+| Nama, tahun, lokasi | Field brand |
+| Nada bicara | Panduan ini + konten CMS |
 
 **Nada bicara**
 
-- **B2C:** hangat, sederhana, tidak berlebihan. Contoh: "Roti sobek klasik, dibuat segar setiap pagi."
-- **B2G:** formal, ringkas, berbasis fakta. Contoh: "CV. Toko Rapi melayani pengadaan konsumsi rapat, seminar, dan wisuda."
-- Hindari kata "murah meriah", "paling enak", atau klaim yang tidak bisa dibuktikan.
+- **B2C:** hangat, sederhana, tidak berlebihan. Contoh: "Dibuat segar setiap pagi."
+- **B2B/B2G:** formal, ringkas, berbasis fakta. Contoh: "Kami melayani pengadaan konsumsi rapat dan seminar."
+- Hindari "murah meriah", "paling enak", atau klaim yang tidak bisa dibuktikan.
+- Jangan mengarang harga, MOQ, jam buka, status pajak, atau klaim halal.
 
 ### 1.1 Referensi Visual
 
-Riset lengkap ada di [`design-references.md`](design-references.md), dengan screenshot di [`references/screenshots/`](references/screenshots/). Arah yang direkomendasikan: **Warisan Kauman** (kulit visual), **Rapi & Praktis** (arsitektur konversi), dan **Rapi untuk Acara** (halaman instansi/galeri).
+Riset referensi instance contoh ada di [`docs/examples/toko-roti-rapi/design-references.md`](docs/examples/toko-roti-rapi/design-references.md). Untuk instance baru, susun referensi sendiri; jangan menyalin identitas instance contoh.
 
 ## 2. Prinsip Desain
 
-1. **Foto dulu, dekorasi kemudian.** Makanan adalah bukti utama; ornamen tidak boleh mengalahkan foto.
+1. **Foto dulu, dekorasi kemudian.** Produk adalah bukti utama; ornamen tidak boleh mengalahkan foto.
 2. **Hangat tetapi kontras.** Nuansa krem/cokelat tidak boleh mengurangi keterbacaan.
-3. **Satu aksi utama per layar.** Beranda: pesan paket atau GrabFood. Instansi: unduh harga atau RFQ.
-4. **Rapi secara visual.** Grid, jarak, dan perataan konsisten — mencerminkan nama "Rapi".
+3. **Satu aksi utama per layar.** Beranda: pesan/kontak. Instansi: unduh harga atau RFQ.
+4. **Rapi secara visual.** Grid, jarak, dan perataan konsisten.
 5. **Ramah pelanggan senior.** Target sentuh besar, teks jelas, tanpa animasi yang mengganggu.
 6. **Mobile adalah desain utama.** Desktop adalah perluasan, bukan sebaliknya.
 
 ## 3. Warna
 
-### 3.1 Token Primitif
+### 3.1 Token Primitif (Artisan)
 
 | Token | Hex | Penggunaan | Catatan kontras |
 | :--- | :--- | :--- | :--- |
 | `ink` | `#24170F` | Teks utama, ikon | Sangat tinggi di atas krem |
 | `cocoa` | `#4A2C1D` | Heading, tombol primer | Tinggi di atas krem |
 | `clay` | `#7A4A2B` | Teks sekunder, border kuat | Aman untuk teks normal |
-| `cream` | `#FBF5EA` | Latar utama | — |
-| `sand` | `#F3E7D3` | Latar kartu/alternatif | — |
-| `linen` | `#E6D6BE` | Border, pemisah | Dekoratif |
+| `cream` | `#FBF5EA` | Permukaan | — |
+| `sand` | `#F3E7D3` | Latar halaman/kartu | — |
+| `linen` | `#E6D6BE` | Border dekoratif, pemisah | Dekoratif |
 | `gold` | `#B07D2A` | Aksen dekoratif, garis, badge | **Jangan** untuk teks putih kecil |
 | `gold-deep` | `#7D5518` | Tautan, teks aksen, focus ring | Aman untuk teks di krem |
 | `green` | `#245C43` | Tombol WhatsApp, status sukses | Aman dengan teks putih |
 | `red` | `#9E3B2E` | Error, status habis | Aman dengan teks putih |
-| `white` | `#FFFFFF` | Teks di atas warna gelap | — |
+
+Tema `coffee` dan `boutique` mengganti nilai primitif dan semantik. Lihat `config/themes.ts` dan `docs/BRANDING.md`.
 
 ### 3.2 Token Semantik
 
+`app/globals.css` memuat nilai Artisan sebagai fallback; root layout meng-inject nilai tema aktif sebagai CSS variable.
+
 ```css
 :root {
-  --color-background: var(--color-cream);
-  --color-surface: #ffffff;
-  --color-surface-muted: var(--color-sand);
+  --color-background: var(--color-sand);
+  --color-surface: var(--color-cream);
+  --color-surface-muted: var(--color-linen);
   --color-foreground: var(--color-ink);
-  --color-muted-foreground: #6b5d50;
-  --color-border: var(--color-linen);
+  --color-muted-foreground: #5f5044;
+  --color-border: #d8c4a8;
+  --color-control-border: #9c7f62;
   --color-primary: var(--color-cocoa);
   --color-primary-foreground: var(--color-cream);
-  --color-accent: var(--color-gold);
-  --color-accent-foreground: var(--color-ink);
+  --color-accent: var(--color-red);
+  --color-accent-foreground: var(--color-cream);
   --color-link: var(--color-gold-deep);
-  --color-focus: var(--color-gold-deep);
+  --color-focus: var(--color-red);
   --color-success: var(--color-green);
-  --color-danger: var(--color-red);
+  --color-danger: #8a2f25;
   --color-wa: var(--color-green);
 }
 ```
@@ -101,6 +107,7 @@ Riset lengkap ada di [`design-references.md`](design-references.md), dengan scre
 - Tombol emas memakai teks `ink`, bukan putih.
 - Teks emas di atas krem memakai `gold-deep`, bukan `gold`.
 - Jangan memakai hijau WhatsApp `#25D366` untuk tombol; kontrasnya gagal. Gunakan `green`.
+- Border dekoratif memakai `border`; border kontrol interaktif memakai `controlBorder`.
 - Status tidak boleh dibedakan hanya dengan warna; sertakan label teks/ikon.
 - Periksa setiap pasangan baru dengan alat kontras; target teks normal ≥4.5:1.
 
@@ -108,15 +115,15 @@ Riset lengkap ada di [`design-references.md`](design-references.md), dengan scre
 
 | Peran | Font | Ukuran | Berat | Line height |
 | :--- | :--- | :--- | :--- | :--- |
-| Display | Source Serif 4 | `clamp(2.5rem, 5vw, 4.5rem)` | 600 | 1.05 |
-| H1 | Source Serif 4 | 40–48 px | 600 | 1.15 |
-| H2 | Source Serif 4 | 32–36 px | 600 | 1.2 |
-| H3 | Plus Jakarta Sans | 24 px | 600 | 1.3 |
-| H4 | Plus Jakarta Sans | 20 px | 600 | 1.4 |
-| Body | Plus Jakarta Sans | 17 px | 400 | 1.65 |
-| Body kecil | Plus Jakarta Sans | 15 px | 400 | 1.55 |
-| Caption/label | Plus Jakarta Sans | 13–14 px | 500 | 1.4 |
-| Harga | Plus Jakarta Sans | 18–20 px | 700 | 1.3 |
+| Display | Source Serif 4 | `clamp(2.5rem, 5vw, 4.5rem)` | 400–600 | 1.05 |
+| H1 | Source Serif 4 | 40–48 px | 400–600 | 1.15 |
+| H2 | Source Serif 4 | 32–36 px | 400–600 | 1.2 |
+| H3 | Source Serif 4 | 24 px | 500–600 | 1.3 |
+| H4 | Jost | 20 px | 500–600 | 1.4 |
+| Body | Source Serif 4 / Jost | 17 px | 400 | 1.65 |
+| Body kecil | Jost | 15 px | 400 | 1.55 |
+| Caption/label | Jost | 13–14 px | 500 | 1.4 |
+| Harga | Jost | 18–20 px | 600–700 | 1.3 |
 
 **Aturan**
 
@@ -130,14 +137,16 @@ Riset lengkap ada di [`design-references.md`](design-references.md), dengan scre
 **Implementasi**
 
 ```tsx
-const display = Source_Serif_4({ subsets: ["latin"], variable: "--font-display" });
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const sans = Jost({ subsets: ["latin"], variable: "--font-jost" });
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif" });
 ```
+
+`lib/theme.ts` memetakan `theme.fonts.body`/`display` ke `var(--font-source-serif)` atau `var(--font-jost)`. Detail penggantian font: `docs/BRANDING.md`.
 
 ## 5. Spacing & Layout
 
 - Skala dasar 4 px: `4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96`.
-- Container maksimum 1200 px; gutter 20 px (mobile), 32 px (tablet), 48 px (desktop).
+- Container maksimum 1440 px; gutter 20 px (mobile), 40 px (desktop).
 - Grid 12 kolom; konten teks maksimal 720 px.
 - Section padding: 64 px mobile, 96 px desktop.
 - Jarak antar kartu: 16 px mobile, 24 px desktop.
@@ -156,15 +165,14 @@ const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 | Token | Nilai | Penggunaan |
 | :--- | :--- | :--- |
-| `radius-sm` | 6 px | Badge, input kecil |
-| `radius-md` | 10 px | Tombol, input |
-| `radius-lg` | 16 px | Kartu, panel |
-| `radius-full` | 999 px | Chip, avatar |
-| `border` | 1 px `linen` | Pemisah halus |
-| `shadow-sm` | `0 1px 2px rgba(36,23,15,.06)` | Kartu diam |
-| `shadow-md` | `0 8px 24px rgba(36,23,15,.08)` | Kartu hover, dropdown |
+| `radius-sm` | 0 px | Badge, input kecil |
+| `radius-md` | 0 px | Tombol, input |
+| `radius-lg` | 2 px | Kartu, panel |
+| `border` | 1 px `border` | Pemisah halus |
+| `shadow-sm` | none | Kartu diam |
+| `shadow-md` | none | Kartu hover, dropdown |
 
-Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dari perataan, bukan efek.
+Kesan "rapi" datang dari perataan, garis rambut, dan ruang kosong — bukan shadow atau sudut bulat. Tombol utama memakai `cut-corners`.
 
 ## 7. Ikonografi
 
@@ -179,14 +187,14 @@ Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dar
 
 | Varian | Latar | Teks | Penggunaan |
 | :--- | :--- | :--- | :--- |
-| Primary | `cocoa` | `cream` | Aksi utama: Kirim Pesanan, Simpan |
-| Secondary | transparan, border `clay` | `cocoa` | Aksi sekunder |
+| Primary | `primary` | `primaryForeground` | Aksi utama: Kirim Pesanan, Simpan |
+| Secondary | transparan, border `controlBorder` | `cocoa` | Aksi sekunder |
 | Ghost | transparan | `cocoa` | Navigasi ringan |
-| WhatsApp | `green` | putih | "Pesan via WhatsApp" |
-| Destructive | `red` | putih | Hapus data |
+| WhatsApp | `wa` | putih | "Pesan via WhatsApp" |
+| Destructive | `danger` | putih | Hapus data |
 
 - Tinggi minimal 44 px; padding horizontal 16–24 px.
-- State: default, hover (gelap 8%), active (gelap 12%), focus ring 2 px `gold-deep` offset 2 px, disabled 40% opasitas.
+- State: default, hover (gelap 8%), active (gelap 12%), focus ring 2 px `focus` offset 2 px, disabled 40% opasitas.
 - Label verba: "Kirim Pesanan", bukan "Submit".
 - Ikon opsional di kiri; panah di kanan untuk tautan eksternal.
 
@@ -196,7 +204,7 @@ Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dar
 - Badge status di kiri atas: Tersedia (hijau), Pre-Order (emas), Habis (merah).
 - Judul maksimal 2 baris; deskripsi maksimal 2 baris.
 - Harga: "Mulai Rp5.000" atau "Rp25.000–Rp38.000".
-- CTA: "Pesan via GrabFood" untuk produk siap; "Tanya via WA" untuk PO.
+- CTA mengikuti modul yang aktif: "Tanya via WhatsApp" untuk produk biasa; tautan eksternal hanya jika instance mengisi URL-nya.
 - Seluruh kartu dapat diklik; jangan membuat dua tautan yang bertumpuk tanpa alasan.
 
 ### 8.3 Form
@@ -210,7 +218,7 @@ Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dar
 
 ### 8.4 Stepper Simulator
 
-- Tiga langkah: **Paket → Detail Acara → Konfirmasi**.
+- Tiga langkah: **Paket → Detail Acara → Konfirmasi** (hanya jika modul `events` aktif).
 - Indikator progres menampilkan nomor dan label; langkah aktif jelas.
 - Di mobile, ringkasan harga menempel di bawah (`sticky bottom`), tetapi tidak menutupi tombol.
 - Pengguna dapat kembali tanpa kehilangan data.
@@ -249,14 +257,16 @@ Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dar
 
 ## 9. Blueprint Halaman
 
+Section opsional hanya dirender jika flag modulnya aktif.
+
 ### 9.1 Beranda
 
-1. **Hero:** foto roti/jajan pasar, eyebrow "Sejak 1958", H1, satu paragraf, CTA "Pesan Paket Acara" + "Pesan via GrabFood".
-2. **Trust bar:** 4 item — Sejak 1958, Tanpa Pengawet, Halal, CV. Toko Rapi.
+1. **Hero:** carousel foto instance, eyebrow, H1, satu paragraf, CTA utama.
+2. **Trust bar:** 3–4 item dari `brand.trustItems`.
 3. **Produk unggulan:** 4–6 kartu, tautan "Lihat semua katalog".
-4. **Simulator teaser:** penjelasan 3 langkah + ilustrasi + CTA.
-5. **Galeri acara:** 4 foto tampahan/hantaran, tautan galeri.
-6. **B2G band:** kalimat formal, bukti pengadaan, CTA "Lihat layanan instansi".
+4. **Simulator teaser:** hanya jika `events`.
+5. **Galeri acara:** hanya jika `gallery`.
+6. **B2B band:** hanya jika `b2b`.
 7. **Testimoni:** 2–3 kutipan dengan nama dan konteks; hanya yang disetujui.
 8. **Lokasi & jam:** peta statis, alamat, jam, tombol rute.
 9. **Footer:** navigasi, kontak, tautan sosial, kebijakan privasi.
@@ -286,7 +296,7 @@ Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dar
 ### 9.5 Instansi
 
 - Hero formal dengan nama badan usaha dan ringkasan layanan.
-- Blok legalitas: CV, PKP, NPWP/NIB (bila disetujui), alamat.
+- Blok legalitas: badan usaha, status pajak, NPWP/NIB (bila disetujui), alamat.
 - Tabel status pajak dan cakupan pengiriman.
 - Kartu unduh daftar harga PDF dengan tanggal berlaku.
 - Bukti pengadaan: angka, testimoni, atau logo instansi yang diizinkan.
@@ -295,9 +305,9 @@ Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dar
 
 ### 9.6 Tentang
 
-- Kisah tiga generasi dengan timeline 1958 → hari ini.
-- Nilai: tanpa pengawet, bahan segar, resep keluarga.
-- Foto suasana toko dan proses produksi.
+- Kisah usaha dan timeline dari `brand.establishedYear` bila diisi.
+- Nilai dari `brand.values`.
+- Foto suasana dan proses produksi.
 - Lokasi, jam, kontak, dan peta.
 
 ### 9.7 Admin
@@ -307,6 +317,7 @@ Hindari shadow gelap pekat dan sudut yang terlalu bulat; kesan "rapi" datang dar
 - Daftar data dengan pencarian, filter status, dan pagination bila perlu.
 - Form dalam panel/drawer; validasi inline; tombol simpan sticky di bawah.
 - Konfirmasi sebelum menghapus; tampilkan dampak perubahan.
+- Menu mengikuti feature flag; jangan menampilkan menu modul yang mati.
 
 ## 10. Motion
 
@@ -345,7 +356,7 @@ Target **WCAG 2.2 AA**.
 
 | Konteks | Teks |
 | :--- | :--- |
-| CTA utama | "Pesan Paket Acara" |
+| CTA utama | "Pesan Paket Acara" (jika `events`) atau "Lihat Katalog" |
 | CTA sekunder | "Lihat Katalog" |
 | CTA WhatsApp | "Tanya via WhatsApp" |
 | Disclaimer isian | "Isian final dikonfirmasi admin sesuai ketersediaan hari itu." |
@@ -356,10 +367,12 @@ Target **WCAG 2.2 AA**.
 
 **Template pesan WhatsApp**
 
-```text
-Halo Toko Roti Rapi, saya ingin memesan.
+Nama usaha diambil dari `brand.name` (bukan hardcoded):
 
-Kode: RR-20261203-001
+```text
+Halo {nama usaha}, saya ingin memesan.
+
+Kode: {kode}
 Nama: {nama}
 Instansi: {instansi atau "-"}
 Paket: {jenis} — {tier}
@@ -378,7 +391,7 @@ Saya setuju data ini digunakan untuk menindaklanjuti pesanan.
 
 - Cahaya alami, hangat, tanpa filter berlebihan.
 - Latar kayu, rotan, kain linen, atau meja marmer sederhana.
-- Tampilkan tekstur: remah, isian, uap, tangan yang mengambil.
+- Tampilkan tekstur dan detail produk; gunakan foto asli instance.
 - Rasio utama 4:3 (katalog) dan 1:1 (galeri); sisakan ruang untuk crop.
 - Hindari stok foto, piring plastik, dan latar putih klinis.
 - Ukuran unggah maksimal 4 MB; foto dikompresi di browser sebelum dikirim, lalu sistem mengompresi ulang ke WebP.
@@ -392,7 +405,7 @@ Saya setuju data ini digunakan untuk menindaklanjuti pesanan.
 | Pertahankan satu CTA utama per layar | Menumpuk lima tombol berwarna sama kuat |
 | Tampilkan harga sebagai teks | Menaruh daftar harga dalam gambar |
 | Beri jarak lega antar section | Memadatkan semua konten di atas fold |
-| Gunakan foto asli toko | Memakai foto stok yang tidak mewakili produk |
+| Gunakan foto asli instance | Memakai foto stok yang tidak mewakili produk |
 | Tulis "mulai dari" untuk kisaran | Menulis harga pasti yang belum dikonfirmasi |
 | Uji di HP fisik | Hanya menguji di layar desktop |
 
@@ -413,31 +426,33 @@ Saya setuju data ini digunakan untuk menindaklanjuti pesanan.
   --color-green: #245c43;
   --color-red: #9e3b2e;
 
-  --color-background: #fbf5ea;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f3e7d3;
+  --color-background: #f3e7d3;
+  --color-surface: #fbf5ea;
+  --color-surface-muted: #e6d6be;
   --color-foreground: #24170f;
-  --color-muted-foreground: #6b5d50;
-  --color-border: #e6d6be;
+  --color-muted-foreground: #5f5044;
+  --color-border: #d8c4a8;
+  --color-control-border: #9c7f62;
   --color-primary: #4a2c1d;
   --color-primary-foreground: #fbf5ea;
-  --color-accent: #b07d2a;
-  --color-accent-foreground: #24170f;
+  --color-accent: #9e3b2e;
+  --color-accent-foreground: #fbf5ea;
   --color-link: #7d5518;
-  --color-focus: #7d5518;
+  --color-focus: #9e3b2e;
   --color-success: #245c43;
-  --color-danger: #9e3b2e;
+  --color-danger: #8a2f25;
   --color-wa: #245c43;
 
+  --font-sans: var(--font-jost), "Futura", system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
   --font-display: var(--font-source-serif), Georgia, serif;
-  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 2px rgb(36 23 15 / 0.06);
-  --shadow-md: 0 8px 24px rgb(36 23 15 / 0.08);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 2px;
+  --shadow-sm: none;
+  --shadow-md: none;
 }
 ```
 
-Token semantik dipetakan di `@theme` dan digunakan melalui kelas Tailwind (`bg-background`, `text-foreground`, `border-border`). Jangan menulis nilai hex langsung di komponen.
+Nilai tema aktif di-inject oleh `lib/theme.ts`; fallback di atas adalah tema Artisan. Gunakan kelas Tailwind (`bg-background`, `text-foreground`, `border-border`) dan jangan menulis nilai hex langsung di komponen.

@@ -2,6 +2,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { cacheTag } from "next/cache";
 
 import { getDb } from "@/lib/db";
+import { features } from "@/lib/features";
 import { getSettings } from "@/lib/settings";
 
 export type PublicCategory = {
@@ -37,7 +38,9 @@ export async function getPublicCategories(): Promise<PublicCategory[]> {
     const categories = await getDb().category.findMany({
       where: {
         isActive: true,
-        ...(settings.seasonal.active ? {} : { isSeasonal: false }),
+        ...(features.seasonal && settings.seasonal.active
+          ? {}
+          : { isSeasonal: false }),
       },
       orderBy: { sortOrder: "asc" },
       select: { id: true, name: true, slug: true, isSeasonal: true },

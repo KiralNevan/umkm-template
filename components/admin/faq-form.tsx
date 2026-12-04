@@ -72,7 +72,7 @@ export function FaqForm({ item }: { item?: FaqFormValues }) {
               maxLength={2000}
               required
               placeholder="Tulis jawaban singkat dan jelas."
-              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             />
             <FieldError state={state} name="answer" />
           </div>

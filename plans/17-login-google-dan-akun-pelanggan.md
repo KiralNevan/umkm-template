@@ -223,6 +223,12 @@ Catatan: `pages.signIn` global dipindahkan ke `/masuk`. Layout admin tetap menga
 - Helper: "Khusus staf yang diundang pemilik."
 - Banner error `?error=forbidden`: "Akun Google ini tidak memiliki akses admin."
 
+**Sumber komponen**
+
+- Form admin diadaptasi dari [shadcn/ui Login Block `login-03`](https://ui.shadcn.com/blocks/login) (MIT, gratis). Ambil `login-form.tsx` sebagai referensi struktur; jangan memasang route `app/login` bawaan block.
+- Remap seluruh token generik block (`bg-primary`, `bg-muted`, `text-muted-foreground`) ke token proyek (`bg-sand`, `bg-surface`, `text-cocoa`, `text-gold-deep`); jangan menambah hex arbitrer.
+- Tombol sosial bawaan block hanya placeholder tanpa aksi. Hapus provider yang tidak dipakai dan sambungkan tombol Google ke `signIn("google")`.
+
 **Pelanggan**
 
 - `/masuk`: kartu terpusat, logo, judul "Masuk untuk melihat permintaan Anda", tiga manfaat singkat (riwayat, data kontak, status), tombol Google, catatan privasi, tautan "Lanjut sebagai tamu".
@@ -247,6 +253,7 @@ Catatan: `pages.signIn` global dipindahkan ke `/masuk`. Layout admin tetap menga
 - [ ] Update skema: `Role.CUSTOMER`, `passwordHash` nullable, `googleSub`, `image`, `emailVerified`, default role `CUSTOMER`; buat migrasi.
 - [ ] Tambah provider Google, callback `signIn`/`jwt`/`session`, tautan `googleSub`, dan audit login.
 - [ ] Tambah tombol Google di `/admin/login`; tangani akun non-admin dan error OAuth.
+- [ ] Adaptasi form login dari shadcn `login-03`: salin `login-form.tsx`, remap token, hapus route `app/login` dan provider yang tidak dipakai, lalu sambungkan tombol Google ke `signIn("google")`.
 - [ ] Buat CLI/seed untuk mengundang admin (`email`, `role`, password opsional).
 - [ ] Uji login admin Google + credentials di staging dengan akun nyata.
 - [ ] Dokumentasikan rollback: kosongkan env Google untuk mematikan provider.
@@ -314,6 +321,7 @@ Catatan: `pages.signIn` global dipindahkan ke `/masuk`. Layout admin tetap menga
 | Domain/email resmi belum ada (B-08) | Consent screen dan redirect production tidak bisa final | Selesaikan B-08 sebelum Fase B |
 | Pelanggan mengira bisa checkout/poin | Ekspektasi salah | Copy jelas: akun untuk riwayat permintaan, bukan toko online |
 | Tidak ada remote/staging | Callback Google tidak bisa diuji end-to-end | Selesaikan M0-14 sebelum Fase A production |
+| CLI shadcn menimpa komponen UI kustom | Button/Input berubah, token dan tampilan rusak | Review diff; salin `login-form.tsx` manual; jangan pakai `--overwrite` |
 
 **Pertanyaan**
 

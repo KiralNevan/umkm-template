@@ -3,32 +3,33 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { brand } from "@/lib/brand";
+import { features } from "@/lib/features";
+import { publicNavigation } from "@/lib/navigation";
 import { getSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
-const navigation = [
-  { href: "/katalog", label: "Katalog" },
-  { href: "/pesan-paket", label: "Paket Acara" },
-  { href: "/galeri-acara", label: "Galeri" },
-  { href: "/instansi", label: "Instansi" },
-  { href: "/tentang", label: "Tentang" },
-  { href: "/faq", label: "FAQ" },
-];
-
 export async function SiteHeader() {
   const settings = await getSettings();
+  const navigation = publicNavigation();
+  const primaryCta = features.events
+    ? { href: "/pesan-paket", label: "Pesan Paket" }
+    : { href: "/katalog", label: "Lihat Katalog" };
+  const brandMeta = [
+    brand.establishedYear ? `Sejak ${brand.establishedYear}` : null,
+    brand.location.area,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <header className="border-border bg-cream/95 sticky top-0 z-50 border-b backdrop-blur">
-      {settings.seasonal.active ? (
+      {features.seasonal && settings.seasonal.active ? (
         <div className="bg-red text-cream px-5 py-2 text-center font-sans text-[10px] font-medium tracking-[0.18em] uppercase">
           <span className="font-semibold">{settings.seasonal.label}</span>
           {settings.seasonal.note ? ` — ${settings.seasonal.note}` : null}{" "}
-          <Link
-            href="/katalog?kategori=parcel"
-            className="underline underline-offset-4"
-          >
-            Lihat parcel
+          <Link href="/katalog" className="underline underline-offset-4">
+            Lihat katalog
           </Link>
         </div>
       ) : null}
@@ -36,8 +37,8 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-5 px-5 lg:px-10">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           <Image
-            src="/images/logo-roti-rapi-256.webp"
-            alt=""
+            src={brand.logo.src}
+            alt={brand.logo.alt}
             width={36}
             height={36}
             className="size-9 shrink-0 rounded-full"
@@ -45,10 +46,10 @@ export async function SiteHeader() {
           />
           <span className="min-w-0">
             <span className="text-cocoa block truncate font-sans text-[13px] leading-none font-medium tracking-[0.18em] uppercase sm:text-[15px]">
-              Toko Roti Rapi
+              {brand.name}
             </span>
             <span className="text-muted-foreground mt-1.5 block font-sans text-[9px] leading-none tracking-[0.22em] uppercase">
-              Sejak 1958 · Kauman
+              {brandMeta}
             </span>
           </span>
         </Link>
@@ -70,13 +71,13 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/pesan-paket"
+            href={primaryCta.href}
             className={cn(
               buttonVariants({ size: "sm" }),
               "hidden sm:inline-flex",
             )}
           >
-            Pesan Paket
+            {primaryCta.label}
           </Link>
           <a
             href={`https://wa.me/${settings.contact.whatsapp}`}
@@ -91,7 +92,7 @@ export async function SiteHeader() {
           </a>
 
           <details className="group relative lg:hidden">
-            <summary className="border-cocoa/40 text-cocoa flex h-11 w-11 cursor-pointer list-none items-center justify-center border [&::-webkit-details-marker]:hidden">
+            <summary className="border-control-border text-cocoa flex h-11 w-11 cursor-pointer list-none items-center justify-center border [&::-webkit-details-marker]:hidden">
               <Menu className="size-5" aria-hidden="true" />
               <span className="sr-only">Buka menu</span>
             </summary>
@@ -108,10 +109,10 @@ export async function SiteHeader() {
                 ))}
               </nav>
               <Link
-                href="/pesan-paket"
+                href={primaryCta.href}
                 className={cn(buttonVariants(), "mt-4 w-full")}
               >
-                Pesan Paket
+                {primaryCta.label}
               </Link>
             </div>
           </details>

@@ -9,8 +9,8 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rotirapi?schema=public
-      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/rotirapi?schema=public
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/umkm_template?schema=public
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/umkm_template?schema=public
       AUTH_SECRET: ci-only-secret-change-me-32-characters
       AUTH_URL: http://localhost:3000
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
@@ -29,5 +29,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm check:brand
       - run: pnpm test
       - run: pnpm build

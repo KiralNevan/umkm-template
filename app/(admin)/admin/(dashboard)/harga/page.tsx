@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { jakartaDateString } from "@/lib/date";
 import { getDb } from "@/lib/db";
+import { features, requireFeature } from "@/lib/features";
 import { formatDateId, formatDateTimeId } from "@/lib/format";
 import { isPriceListExpired } from "@/lib/price-list";
 import { getPriceLists } from "@/lib/queries/price-lists";
@@ -29,15 +30,24 @@ export default async function AdminPriceListPage({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   await connection();
+  requireFeature("priceList");
   const params = await searchParams;
   const [priceLists, productCount, packageCount] = await Promise.all([
     getPriceLists(),
     getDb().product.count({ where: { isAvailable: true } }),
-    getDb().packageTemplate.count({ where: { isActive: true } }),
+    features.events
+      ? getDb().packageTemplate.count({ where: { isActive: true } })
+      : null,
   ]);
 
   const defaultVersion = jakartaDateString().slice(0, 7).replace("-", ".");
   const today = jakartaDateString();
+  const priceListSource = features.events
+    ? "produk dan paket aktif"
+    : "produk aktif";
+  const includedData = features.events
+    ? `${productCount} produk aktif dan ${packageCount ?? 0} paket aktif`
+    : `${productCount} produk aktif`;
 
   return (
     <div>
@@ -46,7 +56,7 @@ export default async function AdminPriceListPage({
       </p>
       <h1 className="text-cocoa mt-2 text-3xl font-semibold">Daftar harga</h1>
       <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
-        Terbitkan PDF harga resmi dari data produk dan paket aktif. Setiap versi
+        Terbitkan PDF harga resmi dari data {priceListSource}. Setiap versi
         menyimpan snapshot data, sehingga versi lama tetap dapat diaudit.
       </p>
 
@@ -83,8 +93,8 @@ export default async function AdminPriceListPage({
                 Terbitkan versi baru
               </h2>
               <p className="text-muted-foreground mt-1 text-sm">
-                Data yang masuk: {productCount} produk aktif dan {packageCount}{" "}
-                paket aktif. Harga dan status pajak diambil saat tombol ditekan.
+                Data yang masuk: {includedData}. Harga dan status pajak diambil
+                saat tombol ditekan.
               </p>
             </div>
           </div>
@@ -145,22 +155,24 @@ export default async function AdminPriceListPage({
             <p className="text-muted-foreground mt-2 text-sm">
               PDF aktif dapat diunduh dari halaman{" "}
               <a
-                href="/instansi"
+                href="/daftar-harga"
                 className="text-link font-semibold underline underline-offset-2"
               >
-                Layanan Instansi
+                Daftar Harga
               </a>
               .
             </p>
           ) : (
             <p className="text-muted-foreground mt-2 text-sm">
-              Belum ada versi aktif. Halaman instansi menampilkan ajakan
+              Belum ada versi aktif. Halaman daftar harga menampilkan ajakan
               menghubungi admin.
             </p>
           )}
           <p className="text-muted-foreground mt-4 text-xs leading-relaxed">
-            PDF memuat seluruh produk tersedia dan paket aktif. Untuk penawaran
-            khusus per instansi, gunakan inbox RFQ.
+            PDF memuat seluruh {priceListSource}.
+            {features.b2b
+              ? " Untuk penawaran khusus per instansi, gunakan inbox RFQ."
+              : null}
           </p>
         </Card>
       </div>

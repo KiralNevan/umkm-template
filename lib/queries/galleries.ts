@@ -1,6 +1,7 @@
 import { cacheTag } from "next/cache";
 
 import { getDb } from "@/lib/db";
+import { features } from "@/lib/features";
 import { getSettings } from "@/lib/settings";
 
 export type PublicGalleryCategory = "TAMPAHAN" | "HANTARAN" | "PARCEL";
@@ -35,7 +36,9 @@ export async function getPublicGalleries(
     .gallery.findMany({
       where: {
         isActive: true,
-        ...(settings.seasonal.active ? {} : { isSeasonal: false }),
+        ...(features.seasonal && settings.seasonal.active
+          ? {}
+          : { isSeasonal: false }),
         ...(category ? { category } : {}),
       },
       orderBy: [

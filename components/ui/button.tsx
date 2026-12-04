@@ -11,7 +11,7 @@ const buttonVariants = cva(
         primary:
           "cut-corners bg-primary text-primary-foreground hover:bg-ink focus-visible:ring-cream",
         secondary:
-          "border border-cocoa/40 bg-transparent text-cocoa hover:border-cocoa hover:bg-cream",
+          "border border-control-border bg-transparent text-cocoa hover:border-cocoa hover:bg-cream",
         ghost: "bg-transparent text-cocoa hover:bg-cream",
         wa: "cut-corners bg-wa text-white hover:bg-green/90 focus-visible:ring-cream",
         destructive:

@@ -1,10 +1,14 @@
 import Link from "next/link";
 
 import { PackageForm } from "@/components/admin/package-form";
+import { brand } from "@/lib/brand";
+import { requireFeature } from "@/lib/features";
 
 export const metadata = { title: "Tambah Paket" };
 
 export default function NewPackagePage() {
+  requireFeature("events");
+
   return (
     <div>
       <p className="text-gold-deep text-xs font-semibold tracking-[0.22em] uppercase">
@@ -17,7 +21,7 @@ export default function NewPackagePage() {
       </p>
 
       <div className="mt-8">
-        <PackageForm />
+        <PackageForm typeLabels={brand.packageTypeLabels} />
       </div>
 
       <Link

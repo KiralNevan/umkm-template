@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { features, requireFeature } from "@/lib/features";
+import { resolveGallerySeasonalValue } from "@/lib/gallery-seasonal";
 import {
   gallerySchema,
   type GalleryActionState,
@@ -26,6 +28,8 @@ export async function saveGallery(
   _previousState: GalleryActionState,
   formData: FormData,
 ): Promise<GalleryActionState> {
+  requireFeature("gallery");
+
   const session = await requireAdminSession();
   const idValue = formData.get("id");
   const id = idValue ? Number(idValue) : null;
@@ -76,7 +80,6 @@ export async function saveGallery(
     priceMin: data.priceMin ?? null,
     priceMax: data.priceMax ?? null,
     imageUrl: imageUrl || undefined,
-    isSeasonal: data.isSeasonal,
     isActive: data.isActive,
     sortOrder: data.sortOrder,
   };
@@ -86,10 +89,17 @@ export async function saveGallery(
       const existing = await db.gallery.findUnique({ where: { id } });
       if (!existing) return { message: "Item galeri tidak ditemukan." };
 
+      const isSeasonal = resolveGallerySeasonalValue({
+        seasonalEnabled: features.seasonal,
+        submitted: data.isSeasonal,
+        existing: existing.isSeasonal,
+      });
+
       await db.gallery.update({
         where: { id },
         data: {
           ...galleryData,
+          ...(isSeasonal === undefined ? {} : { isSeasonal }),
           imageUrl: imageUrl || existing.imageUrl,
           imageAlt,
         },
@@ -106,9 +116,15 @@ export async function saveGallery(
         },
       });
     } else {
+      const isSeasonal = resolveGallerySeasonalValue({
+        seasonalEnabled: features.seasonal,
+        submitted: data.isSeasonal,
+      });
+
       const created = await db.gallery.create({
         data: {
           ...galleryData,
+          isSeasonal: isSeasonal ?? false,
           imageUrl: imageUrl,
           imageAlt,
         },
@@ -131,6 +147,8 @@ export async function saveGallery(
 }
 
 export async function deleteGallery(formData: FormData) {
+  requireFeature("gallery");
+
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   if (!Number.isFinite(id)) return;
@@ -154,6 +172,8 @@ export async function deleteGallery(formData: FormData) {
 }
 
 export async function toggleGalleryActive(formData: FormData) {
+  requireFeature("gallery");
+
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   const next = formData.get("next") === "true";

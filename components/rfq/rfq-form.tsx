@@ -163,7 +163,7 @@ export function RfqForm({
           <select
             id="needType"
             name="needType"
-            className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 h-11 w-full border px-3 text-sm outline-none focus-visible:ring-2"
+            className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus mt-2 h-11 w-full border px-3 text-sm outline-none focus-visible:ring-2"
           >
             {needOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -218,7 +218,7 @@ export function RfqForm({
             name="notes"
             rows={4}
             maxLength={1000}
-            className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+            className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             placeholder="Contoh: 60 snack box dan 20 nasi box, pengiriman pagi, invoice atas nama instansi"
           />
         </div>

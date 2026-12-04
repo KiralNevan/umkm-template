@@ -3,8 +3,8 @@
 Riset referensi desain untuk website Toko Roti Rapi. Tujuan dokumen ini bukan menyalin tampilan, melainkan mengambil **pola struktur, hierarki, dan strategi visual** yang relevan.
 
 - **Tanggal riset:** 3 Desember 2026
-- **Screenshot:** [`references/screenshots/`](references/screenshots/)
-- **Dokumen terkait:** [`design.md`](design.md), [`prd_website_toko_roti_rapi.md`](prd_website_toko_roti_rapi.md)
+- **Screenshot:** [`references/screenshots/`](../../../references/screenshots/)
+- **Dokumen terkait:** [`design.md`](../../../design.md), [`prd_website_toko_roti_rapi.md`](prd_website_toko_roti_rapi.md)
 
 ## 1. Kriteria Pemilihan
 
@@ -35,23 +35,23 @@ Referensi dipilih karena memenuhi setidaknya tiga hal:
 
 | Artojoyo (Semarang) | Toko Oen (Semarang) |
 | :---: | :---: |
-| ![Artojoyo](references/screenshots/artojoyo.jpg) | *Screenshot tidak tersedia: sertifikat TLS gagal saat riset.* |
+| ![Artojoyo](../../../references/screenshots/artojoyo.jpg) | *Screenshot tidak tersedia: sertifikat TLS gagal saat riset.* |
 
 | Holland Bakery | Fortnum & Mason |
 | :---: | :---: |
-| ![Holland Bakery](references/screenshots/holland-bakery.jpg) | ![Fortnum & Mason](references/screenshots/fortnum-hampers.jpg) |
+| ![Holland Bakery](../../../references/screenshots/holland-bakery.jpg) | ![Fortnum & Mason](../../../references/screenshots/fortnum-hampers.jpg) |
 
 | Leaven & Co | Boudin Bakery |
 | :---: | :---: |
-| ![Leaven & Co](references/screenshots/leaven-co.jpg) | ![Boudin Bakery](references/screenshots/boudin-bakery.jpg) |
+| ![Leaven & Co](../../../references/screenshots/leaven-co.jpg) | ![Boudin Bakery](../../../references/screenshots/boudin-bakery.jpg) |
 
 | Tartine Bakery | Poilâne |
 | :---: | :---: |
-| ![Tartine](references/screenshots/tartine-bakery.jpg) | ![Poilâne](references/screenshots/poilane.jpg) |
+| ![Tartine](../../../references/screenshots/tartine-bakery.jpg) | ![Poilâne](../../../references/screenshots/poilane.jpg) |
 
 | Bluebird Bakery |
 | :---: |
-| ![Bluebird](references/screenshots/bluebird-bakery.jpg) |
+| ![Bluebird](../../../references/screenshots/bluebird-bakery.jpg) |
 
 > Screenshot diambil pada viewport desktop, 3 Desember 2026. Tampilan situs dapat berubah. Modal cookie yang terlihat di Fortnum & Mason adalah perilaku asli situs, bukan bagian dari desain yang direkomendasikan.
 

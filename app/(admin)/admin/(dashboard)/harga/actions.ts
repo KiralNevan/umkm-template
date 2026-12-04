@@ -7,6 +7,7 @@ import { z } from "zod";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 import { buildPriceListData, priceListWarnings } from "@/lib/price-list";
 
 const publishSchema = z
@@ -37,6 +38,7 @@ const publishSchema = z
   });
 
 export async function publishPriceList(formData: FormData) {
+  requireFeature("priceList");
   const session = await requireAdminSession();
   const parsed = publishSchema.safeParse({
     version: formData.get("version"),
@@ -127,6 +129,7 @@ export async function publishPriceList(formData: FormData) {
 }
 
 export async function activatePriceList(formData: FormData) {
+  requireFeature("priceList");
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id)) redirect("/admin/harga?error=Versi+tidak+valid.");
@@ -159,6 +162,7 @@ export async function activatePriceList(formData: FormData) {
 }
 
 export async function deactivatePriceList(formData: FormData) {
+  requireFeature("priceList");
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id)) redirect("/admin/harga?error=Versi+tidak+valid.");

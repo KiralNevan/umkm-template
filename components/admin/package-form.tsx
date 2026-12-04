@@ -10,6 +10,13 @@ import type { PackageActionState } from "@/lib/validations/package";
 
 import { savePackage } from "@/app/(admin)/admin/(dashboard)/paket/actions";
 
+export type PackageTypeLabels = Record<
+  "SNACK_BOX" | "NASI_BOX" | "TAMPAHAN",
+  string
+>;
+
+const packageTypes = ["SNACK_BOX", "NASI_BOX", "TAMPAHAN"] as const;
+
 export type PackageFormValues = {
   id: number;
   name: string;
@@ -46,7 +53,13 @@ function FieldError({
   );
 }
 
-export function PackageForm({ package: pkg }: { package?: PackageFormValues }) {
+export function PackageForm({
+  package: pkg,
+  typeLabels,
+}: {
+  package?: PackageFormValues;
+  typeLabels: PackageTypeLabels;
+}) {
   const [state, formAction, pending] = useActionState(
     savePackage,
     initialState,
@@ -79,7 +92,7 @@ export function PackageForm({ package: pkg }: { package?: PackageFormValues }) {
               id="name"
               name="name"
               defaultValue={pkg?.name ?? ""}
-              placeholder="Contoh: Paket Snack Box Standar"
+              placeholder="Contoh: Paket Standar"
               required
               maxLength={100}
             />
@@ -95,9 +108,11 @@ export function PackageForm({ package: pkg }: { package?: PackageFormValues }) {
                 defaultValue={pkg?.type ?? "SNACK_BOX"}
                 className="border-border bg-surface text-foreground h-11 w-full rounded-md border px-3 text-base shadow-sm outline-none"
               >
-                <option value="SNACK_BOX">Snack Box</option>
-                <option value="NASI_BOX">Nasi Box</option>
-                <option value="TAMPAHAN">Tampahan</option>
+                {packageTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {typeLabels[type]}
+                  </option>
+                ))}
               </select>
               <FieldError state={state} name="type" />
             </div>
@@ -218,7 +233,7 @@ export function PackageForm({ package: pkg }: { package?: PackageFormValues }) {
               rows={3}
               maxLength={500}
               placeholder="Contoh: isian menyesuaikan ketersediaan hari itu."
-              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             />
             <FieldError state={state} name="compositionNote" />
           </div>

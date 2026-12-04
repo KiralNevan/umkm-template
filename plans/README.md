@@ -2,11 +2,11 @@
 
 Folder ini berisi rencana per fitur. Setiap plan mengikuti struktur yang sama: tujuan, lingkup, kriteria penerimaan, aturan bisnis, pekerjaan, pengujian, risiko, dan definition of done.
 
-**Tracker eksekusi:** [`../TODO.md`](../TODO.md) — daftar task yang dicentang, blocker bisnis, dan acceptance matrix.
+**Tracker eksekusi:** [`../docs/examples/toko-roti-rapi/TODO.md`](../docs/examples/toko-roti-rapi/TODO.md) — daftar task yang dicentang, blocker bisnis, dan acceptance matrix.
 
 ## Cara Memakai
 
-1. Baca `prd_website_toko_roti_rapi.md`, `architecture.md`, dan dokumen terkait sebelum mulai.
+1. Baca `docs/examples/toko-roti-rapi/prd_website_toko_roti_rapi.md`, `docs/examples/toko-roti-rapi/architecture.md`, dan dokumen terkait sebelum mulai.
 2. Kerjakan plan sesuai urutan milestone dan dependensi.
 3. Centang tugas di plan saat selesai; perbarui status di tabel indeks.
 4. Jika ada keputusan baru, catat di plan dan dokumen sumber.

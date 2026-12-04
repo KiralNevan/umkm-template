@@ -9,11 +9,7 @@ import { formatRupiah } from "@/lib/format";
 import type { PublicGalleryItem } from "@/lib/queries/galleries";
 import { cn } from "@/lib/utils";
 
-const categoryLabels: Record<string, string> = {
-  TAMPAHAN: "Tampahan",
-  HANTARAN: "Hantaran",
-  PARCEL: "Parcel",
-};
+export type GalleryLabels = Record<"TAMPAHAN" | "HANTARAN" | "PARCEL", string>;
 
 function priceLabel(item: PublicGalleryItem) {
   if (item.priceMin !== null && item.priceMax !== null) {
@@ -27,9 +23,11 @@ function priceLabel(item: PublicGalleryItem) {
 export function GalleryGrid({
   items,
   whatsapp,
+  labels,
 }: {
   items: PublicGalleryItem[];
   whatsapp: string;
+  labels: GalleryLabels;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -71,7 +69,7 @@ export function GalleryGrid({
             key={item.id}
             type="button"
             onClick={() => setSelected(index)}
-            className="group border-border bg-surface focus-visible:ring-focus overflow-hidden border text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group border-control-border bg-surface focus-visible:ring-focus overflow-hidden border text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <div className="relative overflow-hidden">
               <Image
@@ -87,7 +85,7 @@ export function GalleryGrid({
                 aria-hidden="true"
               />
               <span className="label-sans text-cream absolute bottom-3 left-3">
-                {categoryLabels[item.category] ?? item.category}
+                {labels[item.category] ?? item.category}
               </span>
               {item.isSeasonal ? (
                 <span className="bg-red text-cream label-sans absolute top-3 right-3 px-2 py-1">
@@ -100,7 +98,7 @@ export function GalleryGrid({
                 {item.title}
               </h3>
               {item.caption ? (
-                <p className="text-muted-foreground mt-1 line-clamp-2 font-serif text-sm">
+                <p className="text-muted-foreground font-body mt-1 line-clamp-2 text-sm">
                   {item.caption}
                 </p>
               ) : null}
@@ -143,27 +141,27 @@ export function GalleryGrid({
               />
               <div className="flex flex-col p-5 md:p-6">
                 <p className="label-sans text-red">
-                  {categoryLabels[active.category] ?? active.category}
+                  {labels[active.category] ?? active.category}
                 </p>
                 <h2 className="text-cocoa font-display mt-3 text-3xl leading-tight tracking-[-0.03em]">
                   {active.title}
                 </h2>
                 {active.caption ? (
-                  <p className="text-muted-foreground mt-3 font-serif text-sm leading-relaxed">
+                  <p className="text-muted-foreground font-body mt-3 text-sm leading-relaxed">
                     {active.caption}
                   </p>
                 ) : null}
                 <p className="text-cocoa mt-5 font-sans text-lg font-medium">
                   {priceLabel(active)}
                 </p>
-                <p className="text-muted-foreground mt-1 font-serif text-xs">
+                <p className="text-muted-foreground font-body mt-1 text-xs">
                   Isi final dikonfirmasi admin sesuai ketersediaan.
                 </p>
 
                 <div className="mt-auto flex flex-col gap-2 pt-5">
                   <a
                     href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
-                      `Halo, saya tertarik dengan ${active.title} (${categoryLabels[active.category] ?? active.category}). Boleh info isi dan harganya?`,
+                      `Halo, saya tertarik dengan ${active.title} (${labels[active.category] ?? active.category}). Boleh info isi dan harganya?`,
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

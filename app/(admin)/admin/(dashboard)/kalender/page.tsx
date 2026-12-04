@@ -4,6 +4,7 @@ import { connection } from "next/server";
 
 import { Card } from "@/components/ui/card";
 import { jakartaDateString } from "@/lib/date";
+import { requireFeature } from "@/lib/features";
 import {
   getCalendarMonth,
   monthKey,
@@ -26,6 +27,7 @@ export default async function AdminCalendarPage({
   searchParams: Promise<{ month?: string; saved?: string }>;
 }) {
   await connection();
+  requireFeature("events");
   const params = await searchParams;
   const requested = params.month ?? "";
   const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(requested)

@@ -19,19 +19,22 @@ describe("normalizePhone", () => {
 
 describe("buildInquiryMessage", () => {
   it("memuat kode, paket, tanggal, dan estimasi", () => {
-    const message = buildInquiryMessage({
-      code: "RR-20261203-AB12",
-      customerName: "Rina",
-      packageName: "Paket Snack Box",
-      tier: "Standar",
-      quantity: 100,
-      eventDate: "2026-12-20",
-      eventTime: "09:00",
-      method: "DELIVERY",
-      address: "Jl. Pandanaran No. 1",
-      estimatedTotal: 1_350_000,
-      notes: "Tanpa kacang",
-    });
+    const message = buildInquiryMessage(
+      {
+        code: "RR-20261203-AB12",
+        customerName: "Rina",
+        packageName: "Paket Snack Box",
+        tier: "Standar",
+        quantity: 100,
+        eventDate: "2026-12-20",
+        eventTime: "09:00",
+        method: "DELIVERY",
+        address: "Jl. Pandanaran No. 1",
+        estimatedTotal: 1_350_000,
+        notes: "Tanpa kacang",
+      },
+      "UMKM Demo",
+    );
 
     expect(message).toContain("RR-20261203-AB12");
     expect(message).toContain("Paket Snack Box — Standar");
@@ -41,19 +44,40 @@ describe("buildInquiryMessage", () => {
     expect(message).toContain("Tanpa kacang");
   });
 
+  it("memakai nama usaha yang diberikan", () => {
+    const message = buildInquiryMessage(
+      {
+        code: "RR-20261204-AB12",
+        customerName: "Rina",
+        packageName: "Paket",
+        tier: "A",
+        quantity: 20,
+        eventDate: "2026-12-20",
+        eventTime: "09:00",
+        method: "PICKUP",
+        estimatedTotal: 200_000,
+      },
+      "UMKM Demo",
+    );
+    expect(message).toContain("Halo UMKM Demo");
+  });
+
   it("memotong catatan panjang tanpa menghilangkan kode", () => {
-    const message = buildInquiryMessage({
-      code: "RR-20261203-AB12",
-      customerName: "Rina",
-      packageName: "Paket",
-      tier: "A",
-      quantity: 20,
-      eventDate: "2026-12-20",
-      eventTime: "09:00",
-      method: "PICKUP",
-      estimatedTotal: 200_000,
-      notes: "x".repeat(1000),
-    });
+    const message = buildInquiryMessage(
+      {
+        code: "RR-20261203-AB12",
+        customerName: "Rina",
+        packageName: "Paket",
+        tier: "A",
+        quantity: 20,
+        eventDate: "2026-12-20",
+        eventTime: "09:00",
+        method: "PICKUP",
+        estimatedTotal: 200_000,
+        notes: "x".repeat(1000),
+      },
+      "UMKM Demo",
+    );
     expect(message).toContain("RR-20261203-AB12");
     expect(message.length).toBeLessThan(1500);
   });

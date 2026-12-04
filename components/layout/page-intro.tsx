@@ -22,7 +22,7 @@ export function PageIntro({
           {children ? <div className="mt-7">{children}</div> : null}
         </div>
         <div className="lg:col-span-4 lg:pt-2">
-          <p className="text-muted-foreground max-w-xl font-serif text-base leading-relaxed md:text-lg">
+          <p className="text-muted-foreground font-body max-w-xl text-base leading-relaxed md:text-lg">
             {description}
           </p>
         </div>

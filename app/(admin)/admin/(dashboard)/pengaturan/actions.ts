@@ -7,6 +7,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 import { DAY_KEYS } from "@/lib/settings";
 import {
   capacitySchema,
@@ -99,6 +100,7 @@ export async function updateSettings(
     key = "links";
     value = parsed.data;
   } else if (section === "seasonal") {
+    requireFeature("seasonal");
     const parsed = seasonalSchema.safeParse({
       active: formData.get("active") === "on",
       label: formData.get("label") ?? "",

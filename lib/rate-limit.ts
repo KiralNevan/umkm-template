@@ -1,6 +1,8 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 
+import { brand } from "@/lib/brand";
+
 type RateLimitResult = {
   success: boolean;
   remaining: number;
@@ -36,7 +38,7 @@ function getUpstash(limit: number, windowSeconds: number): Ratelimit | null {
     redis: new Redis({ url, token }),
     limiter: Ratelimit.slidingWindow(limit, `${windowSeconds} s`),
     analytics: false,
-    prefix: "rotirapi:ratelimit",
+    prefix: `${brand.slug}:ratelimit`,
   });
   globalForRateLimit.upstash.set(key, limiter);
   return limiter;

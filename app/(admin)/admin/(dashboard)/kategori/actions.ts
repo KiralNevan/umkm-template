@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 
 function revalidateCategories() {
   updateTag("categories");
@@ -14,6 +15,7 @@ function revalidateCategories() {
 }
 
 export async function toggleCategorySeasonal(formData: FormData) {
+  requireFeature("seasonal");
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   const next = formData.get("next") === "true";

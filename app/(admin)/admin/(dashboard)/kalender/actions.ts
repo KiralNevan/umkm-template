@@ -8,6 +8,7 @@ import { requireAdminSession } from "@/lib/auth-guard";
 import { CAPACITY_STATUSES } from "@/lib/capacity";
 import { jakartaDateTimeToUtc, toDbDate } from "@/lib/date";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 import {
   calendarDateSchema,
   type CalendarActionState,
@@ -28,6 +29,7 @@ export async function saveCalendarDate(
   _previousState: CalendarActionState,
   formData: FormData,
 ): Promise<CalendarActionState> {
+  requireFeature("events");
   const session = await requireAdminSession();
   const parsed = calendarDateSchema.safeParse({
     date: formData.get("date"),
@@ -108,6 +110,7 @@ export async function saveCalendarDate(
 }
 
 export async function deleteCalendarDate(formData: FormData) {
+  requireFeature("events");
   const session = await requireAdminSession();
   const date = String(formData.get("date") ?? "");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;

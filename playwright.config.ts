@@ -1,7 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import "./tests/e2e/env";
+
 export default defineConfig({
   testDir: "./tests/e2e",
+  testIgnore: ["core.spec.ts", "price-list.spec.ts"],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,

@@ -119,7 +119,7 @@ export function CalendarDateForm({
           defaultValue={notes}
           maxLength={300}
           rows={3}
-          className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+          className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus mt-2 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
           placeholder="Contoh: libur operasional, produksi terbatas, event besar"
         />
       </div>

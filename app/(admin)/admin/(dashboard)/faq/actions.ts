@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { logAudit } from "@/lib/audit";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { getDb } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
 import { faqSchema, type FaqActionState } from "@/lib/validations/faq";
 
 function toFieldErrors(
@@ -23,6 +24,8 @@ export async function saveFaq(
   _previousState: FaqActionState,
   formData: FormData,
 ): Promise<FaqActionState> {
+  requireFeature("faq");
+
   const session = await requireAdminSession();
   const idValue = formData.get("id");
   const id = idValue ? Number(idValue) : null;
@@ -85,6 +88,8 @@ export async function saveFaq(
 }
 
 export async function deleteFaq(formData: FormData) {
+  requireFeature("faq");
+
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   if (!Number.isFinite(id)) return;
@@ -108,6 +113,8 @@ export async function deleteFaq(formData: FormData) {
 }
 
 export async function toggleFaqActive(formData: FormData) {
+  requireFeature("faq");
+
   const session = await requireAdminSession();
   const id = Number(formData.get("id"));
   const next = formData.get("next") === "true";

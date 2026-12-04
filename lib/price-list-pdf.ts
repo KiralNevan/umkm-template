@@ -36,6 +36,24 @@ function sanitize(value: string): string {
     .replace(/[^\x0A\x20-\xFF]/g, "");
 }
 
+export function truncateToWidth(
+  text: string,
+  maxWidth: number,
+  widthOf: (text: string) => number,
+): string {
+  if (widthOf(text) <= maxWidth) return text;
+
+  const ellipsis = "...";
+  if (widthOf(ellipsis) > maxWidth) return "";
+
+  let end = text.length;
+  while (end > 0 && widthOf(`${text.slice(0, end)}${ellipsis}`) > maxWidth) {
+    end -= 1;
+  }
+
+  return `${text.slice(0, end).trimEnd()}${ellipsis}`;
+}
+
 function formatRupiah(value: number): string {
   return `Rp ${value.toLocaleString("id-ID")}`;
 }
@@ -83,6 +101,7 @@ function drawTable(
   doc: PDFDocument,
   pageRef: { page: PDFPage; y: number },
   fonts: { regular: PDFFont; bold: PDFFont },
+  brandName: string,
   columns: TableColumn[],
   rows: string[][],
 ): { page: PDFPage; y: number } {
@@ -131,7 +150,7 @@ function drawTable(
 
     if (y - height < BOTTOM) {
       page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-      drawPageHeader(page, fonts);
+      drawPageHeader(page, fonts, brandName);
       y = PAGE_HEIGHT - 92;
       drawHeader();
     }
@@ -170,14 +189,22 @@ function drawTable(
 function drawPageHeader(
   page: PDFPage,
   fonts: { regular: PDFFont; bold: PDFFont },
+  brandName: string,
 ) {
-  page.drawText("TOKO ROTI RAPI", {
-    x: MARGIN,
-    y: PAGE_HEIGHT - 52,
-    size: 14,
-    font: fonts.bold,
-    color: colors.cocoa,
-  });
+  const titleSize = 14;
+  const title = sanitize(brandName.toUpperCase());
+  page.drawText(
+    truncateToWidth(title, CONTENT_WIDTH, (value) =>
+      fonts.bold.widthOfTextAtSize(value, titleSize),
+    ),
+    {
+      x: MARGIN,
+      y: PAGE_HEIGHT - 52,
+      size: titleSize,
+      font: fonts.bold,
+      color: colors.cocoa,
+    },
+  );
   page.drawText("Daftar Harga Layanan Konsumsi", {
     x: MARGIN,
     y: PAGE_HEIGHT - 70,
@@ -200,14 +227,15 @@ export async function renderPriceListPdf(
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const fonts = { regular, bold };
+  const brandName = data.brandName || data.entity;
 
-  doc.setTitle(`Daftar Harga Toko Roti Rapi ${data.version}`);
+  doc.setTitle(`Daftar Harga ${brandName} ${data.version}`);
   doc.setAuthor(sanitize(data.entity));
   doc.setSubject("Daftar harga layanan konsumsi");
   doc.setCreationDate(new Date());
 
   let page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  drawPageHeader(page, fonts);
+  drawPageHeader(page, fonts, brandName);
   let y = PAGE_HEIGHT - 104;
 
   page.drawText(sanitize(data.entity), {
@@ -267,6 +295,7 @@ export async function renderPriceListPdf(
       doc,
       { page, y },
       fonts,
+      brandName,
       [
         { label: "Produk", width: 210 },
         { label: "Satuan", width: 55 },
@@ -293,7 +322,7 @@ export async function renderPriceListPdf(
   if (data.packages.length > 0) {
     if (y < BOTTOM + 80) {
       page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-      drawPageHeader(page, fonts);
+      drawPageHeader(page, fonts, brandName);
       y = PAGE_HEIGHT - 104;
     }
     page.drawText("Paket acara", {
@@ -308,6 +337,7 @@ export async function renderPriceListPdf(
       doc,
       { page, y },
       fonts,
+      brandName,
       [
         { label: "Paket", width: 235 },
         { label: "Harga", width: 100, align: "right" },
@@ -336,7 +366,7 @@ export async function renderPriceListPdf(
 
   if (y < BOTTOM + 90) {
     page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-    drawPageHeader(page, fonts);
+    drawPageHeader(page, fonts, brandName);
     y = PAGE_HEIGHT - 104;
   }
 

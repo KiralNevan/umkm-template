@@ -34,27 +34,21 @@ import type { InquiryActionState } from "@/lib/validations/inquiry";
 
 const initialState: InquiryActionState = {};
 
-const typeLabels: Record<PackageOption["type"], string> = {
-  SNACK_BOX: "Snack box",
-  NASI_BOX: "Nasi box",
-  TAMPAHAN: "Tampahan",
-};
-
 const preferenceOptions = [
   {
     value: "MANIS",
     label: "Manis",
-    description: "Lebih banyak kue dan isian manis.",
+    description: "Lebih banyak isian manis.",
   },
   {
     value: "GURIH",
     label: "Gurih",
-    description: "Lebih banyak isian gurih dan basahan.",
+    description: "Lebih banyak isian gurih.",
   },
   {
     value: "SEIMBANG",
     label: "Seimbang",
-    description: "Campuran manis dan gurih.",
+    description: "Campuran isian manis dan gurih.",
   },
 ] as const;
 
@@ -74,11 +68,17 @@ export function PackageSimulator({
   packages,
   today,
   clientToken,
+  typeLabels,
+  pickupAddress,
+  whatsapp,
   initialPackageId,
 }: {
   packages: PackageOption[];
   today: string;
   clientToken: string;
+  typeLabels: Record<PackageOption["type"], string>;
+  pickupAddress: string;
+  whatsapp: string;
   initialPackageId?: number;
 }) {
   const initialPackage =
@@ -251,7 +251,7 @@ export function PackageSimulator({
           dapat dikonsultasikan langsung agar isian dan tanggal dicek manual.
         </p>
         <a
-          href="https://wa.me/6285100604013?text=Halo%2C%20saya%20ingin%20konsultasi%20paket%20acara."
+          href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Halo, saya ingin konsultasi paket acara.")}`}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(buttonVariants({ variant: "wa" }), "mt-4")}
@@ -410,10 +410,10 @@ export function PackageSimulator({
                   <label
                     key={option.id}
                     className={cn(
-                      "cursor-pointer border p-4 transition-colors",
+                      "focus-within:outline-focus cursor-pointer border p-4 transition-colors focus-within:outline-2 focus-within:outline-offset-2",
                       selected
                         ? "border-primary bg-sand/70 ring-primary/20 ring-2"
-                        : "border-border hover:border-clay/60 bg-surface",
+                        : "border-control-border hover:border-clay/60 bg-surface",
                     )}
                   >
                     <input
@@ -600,10 +600,10 @@ export function PackageSimulator({
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   <label
                     className={cn(
-                      "flex cursor-pointer items-start gap-3 border p-3 text-sm",
+                      "focus-within:outline-focus flex cursor-pointer items-start gap-3 border p-3 text-sm focus-within:outline-2 focus-within:outline-offset-2",
                       method === "PICKUP"
                         ? "border-primary bg-sand/60"
-                        : "border-border",
+                        : "border-control-border",
                     )}
                   >
                     <input
@@ -619,16 +619,16 @@ export function PackageSimulator({
                         Ambil di toko
                       </span>
                       <span className="text-muted-foreground block text-xs">
-                        Jl. Kauman No. 66, Semarang
+                        {pickupAddress}
                       </span>
                     </span>
                   </label>
                   <label
                     className={cn(
-                      "flex cursor-pointer items-start gap-3 border p-3 text-sm",
+                      "focus-within:outline-focus flex cursor-pointer items-start gap-3 border p-3 text-sm focus-within:outline-2 focus-within:outline-offset-2",
                       method === "DELIVERY"
                         ? "border-primary bg-sand/60"
-                        : "border-border",
+                        : "border-control-border",
                     )}
                   >
                     <input
@@ -661,7 +661,7 @@ export function PackageSimulator({
                     onChange={(event) => setAddress(event.target.value)}
                     maxLength={300}
                     rows={3}
-                    className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+                    className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
                     placeholder="Nama gedung, jalan, nomor, kelurahan, kota"
                   />
                 </div>
@@ -676,10 +676,10 @@ export function PackageSimulator({
                     <label
                       key={option.value}
                       className={cn(
-                        "cursor-pointer border p-3 text-sm",
+                        "focus-within:outline-focus cursor-pointer border p-3 text-sm focus-within:outline-2 focus-within:outline-offset-2",
                         preference === option.value
                           ? "border-primary bg-sand/60"
-                          : "border-border",
+                          : "border-control-border",
                       )}
                     >
                       <input
@@ -762,7 +762,7 @@ export function PackageSimulator({
                   onChange={(event) => setNotes(event.target.value)}
                   maxLength={500}
                   rows={3}
-                  className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus/30 mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+                  className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-focus focus-visible:ring-focus mt-2 w-full border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
                   placeholder="Contoh: tanpa kacang, kartu ucapan, kebutuhan khusus"
                 />
               </div>

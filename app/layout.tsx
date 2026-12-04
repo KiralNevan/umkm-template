@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Jost, Source_Serif_4 } from "next/font/google";
+import type { CSSProperties } from "react";
+
+import { brand } from "@/lib/brand";
+import { theme } from "@/lib/brand";
+import { themeToCssVars } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -21,33 +26,30 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Toko Roti Rapi Semarang — Cita Rasa Tradisional Sejak 1958",
-    template: "%s — Toko Roti Rapi",
+    default: `${brand.name} — ${brand.tagline}`,
+    template: `%s — ${brand.name}`,
   },
-  description:
-    "Toko roti dan jajan pasar legendaris di Kauman, Semarang. Roti klasik, basahan, kletikan, frozen food, snack box, tampahan, hantaran, dan parcel sejak 1958.",
+  description: brand.description,
   openGraph: {
     type: "website",
     locale: "id_ID",
-    siteName: "Toko Roti Rapi",
-    title: "Toko Roti Rapi Semarang — Sejak 1958",
-    description:
-      "Roti klasik, jajan pasar, dan paket acara dari Toko Roti Rapi, Kauman, Semarang.",
+    siteName: brand.name,
+    title: `${brand.name} — ${brand.tagline}`,
+    description: brand.description,
     images: [
       {
-        url: "/images/og-default.webp",
+        url: brand.ogImage,
         width: 1200,
         height: 630,
-        alt: "Aneka roti dan pastry Toko Roti Rapi",
+        alt: brand.logo.alt,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Toko Roti Rapi Semarang — Sejak 1958",
-    description:
-      "Roti klasik, jajan pasar, dan paket acara dari Toko Roti Rapi, Kauman, Semarang.",
-    images: ["/images/og-default.webp"],
+    title: `${brand.name} — ${brand.tagline}`,
+    description: brand.description,
+    images: [brand.ogImage],
   },
 };
 
@@ -57,8 +59,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${sans.variable} ${serif.variable}`}>
-      <body className="font-serif antialiased">{children}</body>
+    <html
+      lang="id"
+      className={`${sans.variable} ${serif.variable}`}
+      style={themeToCssVars(theme) as CSSProperties}
+    >
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

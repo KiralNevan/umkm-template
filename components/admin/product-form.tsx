@@ -87,7 +87,7 @@ export function ProductForm({
               id="name"
               name="name"
               defaultValue={product?.name ?? ""}
-              placeholder="Contoh: Roti Sobek Klasik"
+              placeholder="Contoh: Produk Unggulan"
               required
               maxLength={120}
             />
@@ -102,7 +102,7 @@ export function ProductForm({
                 name="categoryId"
                 defaultValue={product?.categoryId ?? ""}
                 required
-                className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 h-11 w-full rounded-md border px-3 text-base shadow-sm outline-none focus-visible:ring-2"
+                className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus h-11 w-full rounded-md border px-3 text-base shadow-sm outline-none focus-visible:ring-2"
               >
                 <option value="" disabled>
                   Pilih kategori
@@ -139,7 +139,7 @@ export function ProductForm({
               rows={4}
               maxLength={600}
               placeholder="Bahan, rasa, atau keunggulan produk."
-              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus/30 w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
+              className="border-border bg-surface text-foreground focus-visible:border-focus focus-visible:ring-focus w-full rounded-md border px-3 py-2 text-base shadow-sm outline-none focus-visible:ring-2"
             />
             <FieldError state={state} name="description" />
           </div>
